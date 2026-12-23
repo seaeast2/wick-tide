@@ -40,7 +40,7 @@ func create_comparison():
     right.add_child(title)
     snapshot=TextureRect.new()
     snapshot.custom_minimum_size=Vector2(320,240)
-    snapshot.texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
+    snapshot.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
     right.add_child(snapshot)
     var side=VBoxContainer.new()
     comparison.add_child(side)
