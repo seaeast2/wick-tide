@@ -1,0 +1,156 @@
+string[] itemNameList = new string[] {
+    "Salt Blade", "Tide Axe", "Storm Reed", "Forge Maul", "Gale Pike", "Twin Glass",
+    "Keel Guard", "Hollow Crest", "Reef Disc", "Sea Pearl", "Pilot Log", "Night Wick",
+    "Frost Reed", "Moon Fan", "Cloud Rod", "Ember Tome", "Sun Lance", "Star Shard",
+    "Sea Bow", "Flock Bow", "Echo Bow", "Fire Bow", "Reef Bow", "Wind Bow"
+};
+string[] actionList = new string[] {
+    "SLASH", "CLEAVE", "ARC", "SMASH", "THRUST", "FLURRY",
+    "LIFE", "RAGE", "WARD", "ECHO", "DASH", "HEAL",
+    "FROST", "FAN", "CHAIN", "BLAZE", "RAY", "WISP",
+    "DRAW", "FAN", "ECHO", "BURST", "PIERCE", "RAPID"
+};
+string[] effectList = new string[] {
+    "Close hits +50%", "Sweeps a wide arc", "Chain or +33% vs boss", "Blast on impact", "Pierces a line", "Fast double cuts",
+    "Raises maximum life", "Power below half HP", "Blocks incoming harm", "Faster wave recharge", "Shorter dash cooldown", "Stronger medicine",
+    "Chills a foe", "Sweeps a wide arc", "Chain or +33% vs boss", "Blast on impact", "Pierces a line", "Rapid spellfire",
+    "Bonus beyond 70 steps", "Sweeps a wide arc", "Chain or +33% vs boss", "Blast on impact", "Pierces a line", "Rapid arrows"
+};
+int[] meshList = new int[] {
+    13, 14, 15, 16, 17, 18,
+    19, 20, 21, 22, 23, 12,
+    15, 18, 15, 23, 17, 22,
+    45, 48, 49, 50, 51, 52
+};
+int[] powerPctList = new int[] {
+    115, 150, 95, 190, 110, 80,
+    0, 0, 0, 0, 0, 0,
+    115, 150, 95, 190, 110, 80,
+    54, 70, 50, 94, 58, 40
+};
+int[] speedList = new int[] {
+    8, 11, 9, 13, 10, 6,
+    0, 0, 0, 0, 0, 0,
+    17, 19, 16, 22, 17, 11,
+    6, 8, 7, 10, 7, 5
+};
+// Maximum centre-to-centre distance in world units, including secondary hits.
+int[] reachList = new int[] {
+    40, 36, 46, 32, 56, 28,
+    0, 0, 0, 0, 0, 0,
+    96, 76, 104, 88, 116, 72,
+    120, 88, 112, 98, 136, 80
+};
+// Each bit is one unpaired weapon of that tier. Adding units carries matching
+// pairs into the next tier. The highest bit is the usable weapon.
+int[] spareUnits=new int[6];
+int fused;
+int weaponUnits(int id) {
+    if (rank[id]==0) return 0;
+    return (1<<(rank[id]-1))+spareUnits[id];
+}
+void setUnits(int id,int units) {
+    if (units>16) units=16;
+    int tier=0;
+    for (int n=0; n<5; n++) if (units>=(1<<n)) tier++;
+    rank[id]=tier; spareUnits[id]=0;
+    if (tier>0) spareUnits[id]=units-(1<<(tier-1));
+}
+int[] rank = new int[12];
+int[] worn = new int[3];
+int[] relics = new int[] {1,8,2,10,3,7,4,11,5,6,0,9};
+int itemRow(int id) {
+    if (id>=6 || role==0) return id;
+    return 6+role*6+id;
+}
+int weapon() { return worn[0]; }
+int groupOf(int id) {
+    if (id<6) return 0;
+    if (id<9) return 1;
+    return 2;
+}
+void starter() {
+    for (int i=0; i<12; i++) rank[i]=0;
+    for (int k=0; k<6; k++) spareUnits[k]=0;
+    worn[0]=0; worn[1]=6; worn[2]=9;
+    for (int j=0; j<3; j++) rank[worn[j]]=1;
+}
+void gain(int n) {
+    charge=charge+n;
+    if (charge>100) charge=100;
+}
+int passive(int id) {
+    int r=rank[id];
+    if (id==6) return 5+4*r;
+    if (id==7) return 10+5*r;
+    if (id==8) return 1+r/2;
+    if (id==9) return 3+2*r;
+    if (id==10) return 2+r;
+    if (id==11) return 5+3*r;
+    return 0;
+}
+int bonus(int id) {
+    if (id!=worn[groupOf(id)]) return 0;
+    return passive(id);
+}
+int weaponDamage(int id,int base) {
+    return (base*powerPctList[itemRow(id)]+50)/100+rank[id]-1;
+}
+int[] vitality=new int[] {125,72,76};
+int[] stride=new int[] {3,2,4};
+int dashPeriod() {
+    if (role==0) return 34-bonus(10);
+    return 23-bonus(10);
+}
+int maximum() { return vitality[role]+coat*16+xp/40*3+bonus(6); }
+void wear(int id) {
+    if (rank[id]<1) { inventoryNotice=-20; return; }
+    worn[groupOf(id)]=id; inventoryNotice=20; playSound(3);
+    if (hp>maximum()) hp=maximum();
+}
+int nextWeapon() {
+    for (int i=1; i<6; i++) {
+        int id=(weapon()+i)%6;
+        if (rank[id]>0) return id;
+    }
+    return weapon();
+}
+// Each fusion tier covers one more element. A chapter also supplies a
+// guaranteed alternative so a new weapon is never locked out by random drops.
+int[] resistItem=new int[] {0,8,10,7,11};
+int[] elementColor=new int[] {63488,2016,1791,61695,65504};
+int[] shotSpeed=new int[] {13,15,17,19,21};
+int shotSequence;
+int harmKind;
+int fatalColor;
+bool resists(int element) {
+    if (element==0 || rank[weapon()]>element) return true;
+    int id=resistItem[element];
+    return rank[id]>0 && worn[groupOf(id)]==id;
+}
+void supplyDefense() {
+    for (int i=1; i<=chapter(); i++) {
+        int id=resistItem[i];
+        if (rank[id]==0) rank[id]=1;
+    }
+}
+void receive(int id) {
+    foundItem=id; foundTimer=54;
+    fused=0;
+    if (id<6) {
+        int previous=rank[id];
+        int units=1;
+        if (chapter()==2) units=2;
+        if (chapter()>=3) units=4;
+        setUnits(id,weaponUnits(id)+units);
+        if (previous>0 && rank[id]>previous && (1<<(rank[id]-1))>units) fused=1;
+    } else if (rank[id]<5) rank[id]=rank[id]+1;
+    playSound(4);
+}
+void dropRelic(int x,int z) {
+    dropX=x; dropZ=z; dropAge=1;
+    dropItem=relics[(room+chapter()*2)%12];
+}
+void recoverDrop() {
+    if (dropAge>0) { receive(dropItem); dropAge=0; }
+}

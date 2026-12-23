@@ -1,0 +1,108 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="ArrayMesh" path="res://models/m0.res" id="0_model"]
+[ext_resource type="ArrayMesh" path="res://models/m10.res" id="10_model"]
+
+[ext_resource type="ArrayMesh" path="res://models/m12.res" id="12_model"]
+
+[sub_resource type="StandardMaterial3D" id="Deck"]
+shading_mode = 0
+albedo_color = Color(0.12,0.22,0.32,1)
+
+[sub_resource type="BoxMesh" id="Floor"]
+material = SubResource("Deck")
+size = Vector3(18, 0.12, 15.8)
+
+[node name="Quay" type="Node3D"]
+
+[node name="FloorPreview" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.08, 0)
+mesh = SubResource("Floor")
+metadata/preview_only = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(0, 12, 16)
+rotation = Vector3(-0.643501, 0, 0)
+projection = 0
+fov = 41.1121
+near = 2.5
+far = 40.0
+current = true
+
+[node name="Pier1" type="MeshInstance3D" parent="."]
+position = Vector3(-6.875, 0, -7.9375)
+rotation = Vector3(0, 0.3926990817, 0)
+scale = Vector3(2.6875, 2.6875, 2.6875)
+mesh = ExtResource("10_model")
+
+[node name="Pier2" type="MeshInstance3D" parent="."]
+position = Vector3(-4.9375, 0, -7.9375)
+rotation = Vector3(0, 0.3926990817, 0)
+scale = Vector3(3.0625, 3.0625, 3.0625)
+mesh = ExtResource("10_model")
+
+[node name="Pier3" type="MeshInstance3D" parent="."]
+position = Vector3(-3.0, 0, -7.9375)
+rotation = Vector3(0, 0.3926990817, 0)
+scale = Vector3(2.3125, 2.3125, 2.3125)
+mesh = ExtResource("10_model")
+
+[node name="Pier6" type="MeshInstance3D" parent="."]
+position = Vector3(2.8125, 0, -7.9375)
+rotation = Vector3(0, 0.3926990817, 0)
+scale = Vector3(2.3125, 2.3125, 2.3125)
+mesh = ExtResource("10_model")
+
+[node name="Pier7" type="MeshInstance3D" parent="."]
+position = Vector3(4.75, 0, -7.9375)
+rotation = Vector3(0, 0.3926990817, 0)
+scale = Vector3(2.6875, 2.6875, 2.6875)
+mesh = ExtResource("10_model")
+
+[node name="Pier9" type="MeshInstance3D" parent="."]
+position = Vector3(8.625, 0, -7.9375)
+rotation = Vector3(0, 0.3926990817, 0)
+scale = Vector3(2.3125, 2.3125, 2.3125)
+mesh = ExtResource("10_model")
+
+[node name="Gate0" type="MeshInstance3D" parent="."]
+position = Vector3(-2.3125, 0, -7.5)
+rotation = Vector3(0, 0.7853981634, 0)
+scale = Vector3(4.0625, 4.0625, 4.0625)
+mesh = ExtResource("10_model")
+
+[node name="Torch0" type="MeshInstance3D" parent="."]
+position = Vector3(-3.0, 0, -6.75)
+rotation = Vector3(0, 0.7853981634, 0)
+scale = Vector3(1.875, 1.875, 1.875)
+mesh = ExtResource("12_model")
+
+[node name="Bollard0" type="MeshInstance3D" parent="."]
+position = Vector3(-9.375, 0, 7.6875)
+rotation = Vector3(0, 0.7853981634, 0)
+scale = Vector3(3.1875, 3.1875, 3.1875)
+mesh = ExtResource("10_model")
+
+[node name="Gate1" type="MeshInstance3D" parent="."]
+position = Vector3(2.3125, 0, -7.5)
+rotation = Vector3(0, 0.7853981634, 0)
+scale = Vector3(4.0625, 4.0625, 4.0625)
+mesh = ExtResource("10_model")
+
+[node name="Torch1" type="MeshInstance3D" parent="."]
+position = Vector3(3.0, 0, -6.75)
+rotation = Vector3(0, 0.7853981634, 0)
+scale = Vector3(1.875, 1.875, 1.875)
+mesh = ExtResource("12_model")
+
+[node name="Bollard1" type="MeshInstance3D" parent="."]
+position = Vector3(9.375, 0, 7.6875)
+rotation = Vector3(0, 0.7853981634, 0)
+scale = Vector3(3.1875, 3.1875, 3.1875)
+mesh = ExtResource("10_model")
+
+[node name="KeeperSpawn" type="MeshInstance3D" parent="."]
+position = Vector3(0.0, 0, 4.375)
+rotation = Vector3(0, 0.7853981634, 0)
+scale = Vector3(2.4375, 2.4375, 2.4375)
+mesh = ExtResource("0_model")

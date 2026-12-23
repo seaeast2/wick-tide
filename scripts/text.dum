@@ -1,0 +1,197 @@
+string[] place = new string[] {
+    "SALT QUAY",
+    "MOSS VAULT",
+    "EMBER KILN",
+    "GLASS REEF",
+    "SKY WELL"
+};
+string[] warden = new string[] {
+    "BRINE",
+    "BRIAR",
+    "CINDER",
+    "PRISM",
+    "UNDERTOW"
+};
+string[] story = new string[] {
+    "I rang the bell three times for Mother.",
+    "The sea rose into the sky.",
+    "Every child in port lost their shadow.",
+    "",
+    "Her anchor lies beyond the flooded quay.",
+    "Find the chain. Follow it inland.",
+    "The chain ends in a garden of shadows.",
+    "From the roots I hear Mother's voice.",
+    "",
+    "'Sol, stop the furnace before it eats",
+    "the last of our names.'",
+    "Break Briar's grip on the garden.",
+    "A name burns in every lamp.",
+    "For years our beacon fed on memories.",
+    "I can barely recall Mother's face.",
+    "",
+    "Quench the kiln. Save what remains",
+    "of the sailors' log.",
+    "One page survived the fire.",
+    "A chart drawn in Mother's hand leads",
+    "to a reef of mirrors.",
+    "",
+    "Find her reflection. Take the glass key.",
+    "The last tide is almost here.",
+    "Mother holds the sky sea by a knot.",
+    "The bell can guide one sailor home",
+    "or sink and free every shadow.",
+    "",
+    "First I must cut the knot.",
+    "Then I must choose."
+};
+string[] logbook = new string[] {
+    "The bell rope smells of salt.",
+    "Black footprints lead away from shore.",
+    "Mother tied this knot.",
+    "The anchor points inland.",
+    "A chain climbs through the roots.",
+    "The roots whisper our names.",
+    "My shadow remembers the way.",
+    "Ash falls like snow.",
+    "A furnace under the garden.",
+    "Mother says to drown the flame.",
+    "Each ember was a sailor's name.",
+    "My own lamp burns blue.",
+    "I hear the lost children singing.",
+    "The logbook will not burn.",
+    "A chart appears beneath the ash.",
+    "No two mirrors show the same tide.",
+    "Mother is alive behind the glass.",
+    "Her hands grip a single knot.",
+    "She smiles as the mirror breaks.",
+    "The glass key opens the sky.",
+    "Water climbs the lighthouse stairs.",
+    "A ship hangs over the town.",
+    "One bell. Two promises.",
+    "My shadow lets go of my hand."
+};
+string[] finalLines = new string[] {
+    "I rang the bell once, very softly.",
+    "Mother stepped out of the foam.",
+    "We tend the new beacon together.",
+    "In its light we teach the children",
+    "to draw new shadows.",
+    "I cast the bell into the sky sea.",
+    "At dawn, every shadow came home.",
+    "Mother's voice is in the current.",
+    "Now I steer by the sound of her song.",
+    "The children sail beside me."
+};
+string[] tactics = new string[] {
+    "It rushes down a marked lane.",
+    "Dodge sideways at the flash.",
+    "Two streams turn around the foe.",
+    "Follow the spinning gap.",
+    "The central mine has four guards.",
+    "Leave the entire cluster.",
+    "Shots spread out like a fan.",
+    "Back away and slip between shots.",
+    "Four paths light up in a cross.",
+    "Move to a dark diagonal.",
+    "A ring of shots closes the gaps.",
+    "Wait at range before dashing.",
+    "Arrows cross from both sides.",
+    "Step into the staggered gaps.",
+    "A row of mines splits the arena.",
+    "Move above or below the row.",
+    "The chief sets a ring of mines.",
+    "Dash through the gap toward the chief.",
+    "Shots cross in an X.",
+    "Move straight up or to the side.",
+    "Three cuts sweep across the field.",
+    "Circle behind the ronin."
+};
+string[] moveNames = new string[] {
+    "CHARGE",
+    "SPIRAL",
+    "MINES",
+    "FAN",
+    "CROSS",
+    "NOVA",
+    "PINCER",
+    "BREAKERS",
+    "CAGE",
+    "SCISSORS",
+    "TRIPLE CUT"
+};
+string[] champion = new string[] {
+    "KEEL",
+    "NETTLE",
+    "FORGE",
+    "SHARD",
+    "GALE",
+    "CHIEF",
+    "KNIGHT",
+    "RONIN"
+};
+string[] roleName = new string[] {
+    "WARRIOR",
+    "MAGE",
+    "ARCHER"
+};
+string[] skillName = new string[] {
+    "X QUAKE",
+    "X NOVA",
+    "X VOLLEY"
+};
+string[] classBio = new string[] {
+    "SALT BLADE",
+    "Hold B at rest to block",
+    "First 0.2s parries",
+    "QUAKE",
+    "Strike all nearby foes.",
+    "FROST REED",
+    "Melee 1 / Shots 2",
+    "Mine ward every 5s",
+    "NOVA",
+    "Freeze a distant group.",
+    "SEA BOW",
+    "Melee 2 / Shots 3",
+    "Bow ranks widen spread",
+    "VOLLEY",
+    "Rain arrows around you."
+};
+string[] optionName = new string[] {
+    "SCENERY",
+    "EFFECTS",
+    "MUSIC",
+    "SOUND FX",
+    "PERFORMANCE",
+    "LANGUAGE"
+};
+string[] optionHelp = new string[] {
+    "AUTO reduces detail if frames run long.",
+    "Reduced dims sparks and flashes.",
+    "Adjust the harbor theme.",
+    "Adjust combat and menu sounds.",
+    "Show render time and triangle count.",
+    "Change the language."
+};
+int gold = 65067;
+int white = 65467;
+int ink = 2147;
+int red = 64073;
+int teal = 22427;
+int shade(bool selected) { if (selected) return gold; return white; }
+void box(int x,int y,int w,int h,int color) { canvasOp(0,x,y,w,h,color); }
+void line(int x,int y,int u,int v,int color) { canvasOp(1,x,y,u,v,color); }
+void oval(int x,int y,int w,int h,int color) { canvasOp(2,x,y,w,h,color); }
+void panel(int x,int y,int w,int h) { canvasOp(3,x,y,w,h,0); }
+void text(int x,int y,int font,int color,string msg) { uiString(msg,x,y,font,color,0); }
+void center(int y,int font,int color,string msg) { uiString(msg,160,y,font,color,1); }
+void option(int y,int index,string msg) {
+    if (cursor==index) { box(86,y-1,148,13,12881); text(90,y,1,gold,">"); }
+    center(y,1,shade(cursor==index),msg);
+}
+void models() { worldOp(2,0,0,0,0,0); }
+void ripple(int x,int z,int r,int color) { worldOp(0,x,z,r,0,color); }
+void pathLine(int x,int z,int u,int v,int color) { worldOp(1,x,z,u,v,color); }
+void shadow(int x,int z,int radius,int markerID) { worldOp(4,x,z,radius,0,markerID); }
+int body(int id) { if (id==0) return 0; return 45+id; }
+
+string[] elementName=new string[] {"","GREEN","BLUE","VIOLET","GOLD"};

@@ -1,0 +1,134 @@
+// Boss scheduler. Angles run clockwise through sixteen directions.
+int phase;
+int pattern;
+int nextPattern;
+int combo;
+int wind;
+int aimX;
+int aimZ;
+int aimDir;
+int spin;
+int leader;
+int cuts;
+int castCount;
+int bossKind() {
+    if (leader>=0 && marker(leader,3)>=0) return marker(leader,3);
+    if (tier()==2) return chapter();
+    if (tier()==1) return 5+(room%15/3+chapter())%3;
+    return (room*3+chapter())%5;
+}
+void resetBoss() {
+    cuts=0; castCount=0; phase=0; pattern=0; combo=0; wind=0; spin=0;
+    nextPattern=(room*3+chapter())&7;
+    if (bossKind()>=5) nextPattern=bossKind()+3;
+    if (leader>=0 && marker(leader,4)>=0) nextPattern=marker(leader,4);
+    bossCount++;
+}
+void fire(int x,int z,int dir) {
+    int d=chapter(); int speed=shotSpeed[d];
+    int slot=emitShot(x,z,axis(dir)*speed/13,axis(dir+4)*speed/13,78);
+    if (slot<0) return;
+    shotSequence++;
+    if (d>0 && shotSequence%5<d) styleShot(slot,d,elementColor[d],65535);
+}
+void warnAt(int x,int z) {
+    for (int i=0; i<16; i++) {
+        if (timer[i]==0) {
+            mineX[i]=x; mineZ[i]=z; timer[i]=29;
+            return;
+        }
+    }
+}
+void bladeWave(int x,int z,int dir) {
+    fire(x,z,dir);
+    if (phase>0) { fire(x,z,dir-1); fire(x,z,dir+1); }
+}
+void castPattern(int who) {
+    int x=mx[who]; int z=mz[who];
+    seenAttacks=seenAttacks | (1<<pattern);
+    if (pattern==0) { angle[who]=aimDir; rush[who]=10; }
+    if (pattern==1) spin=30;
+    if (pattern==2) {
+        warnAt(aimX,aimZ);
+        for (int i=0; i<4; i++) warnAt(aimX+axis(aimDir+i*4)*3,aimZ+axis(aimDir+i*4+4)*3);
+    }
+    if (pattern==3) {
+        for (int j=-2-phase; j<=2+phase; j++) fire(x,z,aimDir+j);
+    }
+    if (pattern==4) {
+        for (int k=0; k<4; k++) {
+            int a=aimDir+4*k;
+            for (int n=1; n<=3; n++) warnAt(x+axis(a)*n*2,z+axis(a+4)*n*2);
+        }
+    }
+    if (pattern==5) {
+        int b=0; while (b<16) { fire(x,z,aimDir+b); b=b+2-phase; }
+    }
+    if (pattern==6) {
+        for (int c=-2; c<=2; c++) {
+            fire(aimX-110,aimZ+c*29,4);
+            fire(aimX+110,aimZ+c*29+14,12);
+        }
+    }
+    if (pattern==7) {
+        for (int d=-3; d<=3; d++) warnAt(aimX+d*32,aimZ);
+        fire(x,z,aimDir);
+    }
+    // Chief leaves a gap toward the caster. Knight closes four diagonal lanes.
+    if (pattern==8) {
+        for (int n=-3; n<=3; n++) {
+            int q=aimDir+2*n;
+            warnAt(aimX+axis(q)*5,aimZ+axis(q+4)*5);
+        }
+        if (phase>0) warnAt(aimX,aimZ);
+    }
+    if (pattern==9) {
+        for (int j=0; j<4; j++) {
+            int v=2+j*4;
+            fire(aimX-axis(v)*9,aimZ-axis(v+4)*9,v);
+            if (phase>0) fire(aimX-axis(v)*12,aimZ-axis(v+4)*12,v);
+        }
+    }
+    if (pattern==10) { bladeWave(x,z,aimDir-2); cuts=12; }
+    if (phase>0 && tier()>0 && pattern<8) {
+        combo++;
+        if ((combo&1)!=0) {
+            if (pattern==2 || pattern==7) fire(x,z,aimDir);
+            else warnAt(aimX,aimZ);
+        }
+    }
+}
+void bossTick(int i) {
+    if (phase==0 && life[i]*2<=full[i]) {
+        phase=1;
+        if (nextPattern<8) nextPattern=(nextPattern+3)&7;
+        if (delay[i]>16) delay[i]=16;
+        playSound(4);
+    }
+    if (cuts>0) {
+        cuts--;
+        if (cuts==6) bladeWave(mx[i],mz[i],aimDir);
+        if (cuts==0) bladeWave(mx[i],mz[i],aimDir+2);
+    }
+    if (spin>0) {
+        spin--;
+        if (spin%3==0) {
+            int a=aimDir+spin/3;
+            fire(mx[i],mz[i],a); fire(mx[i],mz[i],a+8);
+        }
+    }
+    if (wind>0) {
+        angle[i]=aimDir; wind--;
+        if (wind==0) {
+            castPattern(i); delay[i]=37-phase*10-tier()*4;
+        }
+    } else {
+        delay[i]=delay[i]-1;
+        if (delay[i]<=0) {
+            pattern=nextPattern; nextPattern=(pattern+1+2*(room%4))&7;
+            castCount++;
+            if (kind[i]>=9 && castCount%2==0) nextPattern=kind[i]-1;
+            aimX=heroX; aimZ=heroZ; aimDir=angle[i]; wind=17-phase*4;
+        }
+    }
+}

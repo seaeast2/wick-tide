@@ -1,0 +1,160 @@
+// Slots 0..3: plaza, verge, impassable margin and path. Colors are RGB888.
+int[] floorColor = new int[] {2242901,1853761,5714217,3681890,1523806};
+int playerHeight=40;
+int playerBase=0;
+void surfaces(int d) {
+    if (d==0) {
+        floorMaterial(0,1,7755589,3286327,6);
+        floorMaterial(1,5,3753043,1649984,4);
+        floorMaterial(2,3,1065568,3773854,3);
+        floorMaterial(3,1,9725766,3747378,5);
+    } else if (d==1) {
+        floorMaterial(0,2,3892286,9148502,7);
+        floorMaterial(1,2,2245939,4288829,5);
+        floorMaterial(2,2,1059880,2642994,8);
+        floorMaterial(3,2,7823685,9924675,6);
+    } else if (d==2) {
+        floorMaterial(0,5,5651515,2826282,5);
+        floorMaterial(1,2,3417392,5845809,8);
+        floorMaterial(2,4,9250070,16757292,9);
+        floorMaterial(3,1,6378069,2366502,6);
+    } else if (d==3) {
+        floorMaterial(0,5,4482167,2570073,3);
+        floorMaterial(1,4,4667750,8482713,3);
+        floorMaterial(2,3,1137269,5626335,3);
+        floorMaterial(3,5,5984893,9537451,2);
+    } else {
+        floorMaterial(0,5,7566465,11836254,2);
+        floorMaterial(1,2,4155487,7508820,4);
+        floorMaterial(2,6,5536673,12045280,2);
+        floorMaterial(3,5,5529713,9733223,2);
+    }
+}
+void plaza(int x,int z,int d,int style) {
+    if (d==0) {
+        paintFloor(x-8,z-6,16,12,0);
+        paintFloor(x-5,z-8,10,16,0);
+        if (style==1) paintFloor(x-9,z-3,18,6,1);
+    } else if (d==1) {
+        for (int i=-8; i<=8; i++) {
+            int r=10-magnitude(i)/2;
+            paintFloor(x-r,z+i,2*r,1,0);
+        }
+        for (int j=-3; j<=3; j++) paintFloor(x+j*2-1,z+axis(j+style*3)/5,3,2,3);
+    } else if (d==2) {
+        paintFloor(x-8,z-8,16,16,0);
+        for (int k=-1; k<=1; k++) { if (k==0) continue;
+            paintFloor(x+k*6-1,z-9,2,18,3);
+            paintFloor(x+k*6-2,z-4,4,1,1);
+            paintFloor(x+k*6-2,z+3,4,1,1);
+        }
+    } else if (d==3) {
+        for (int a=-9; a<9; a++) {
+            int width=11-magnitude(a)/2;
+            paintFloor(x-width,z+a,2*width,1,0);
+        }
+        paintFloor(x-4,z-4,8,8,3);
+    } else {
+        paintFloor(x-9,z-5,18,10,0);
+        paintFloor(x-5,z-9,10,18,0);
+        paintFloor(x-3,z-3,6,6,3);
+    }
+}
+void causeway(int i,int width) {
+    int x=siteAtX(i)/16; int z=siteAtZ(i)/16;
+    int dx=siteAtX(i+1)/16-x; int dz=siteAtZ(i+1)/16-z;
+    if (dx<0) x=x+dx;
+    if (dz<0) z=z+dz;
+    if (dx==0) paintFloor(x-width,z+7,2*width,18,3);
+    else paintFloor(x+7,z-width,18,2*width,3);
+}
+// Corner banks are shared by adjoining sites. Use identical extents for art and collision.
+void banks(int d) {
+    for (int i=0; i<24; i++) {
+        int x=i%6*32; int z=i/6*32;
+        int rx=7+(i+d)%3; int rz=7+(i/2+d)%3;
+        if (d==0) rx=9;
+        if (d==1) { rx=10; rz=9; }
+        if (d==2) rz=10;
+        if (d==4) { rx=10; rz=10; }
+        int u=x-rx; int v=z-rz; int w=rx*2; int h=rz*2;
+        if (x==0) { u=0; w=rx; }
+        if (z==0) { v=0; h=rz; }
+        if (x==160) w=rx;
+        if (z==96) h=rz;
+        paintFloor(u,v,w,h,2);
+        addWall(i,x*16,z*16,rx*16,rz*16,10);
+    }
+}
+int[] trees = new int[] {41,28,32,31,36};
+int[] edgeProps = new int[] {27,29,26,30,39};
+int[] skyline = new int[] {54,56,58,61,63};
+int[] horizonModel = new int[] {53,57,59,60,62};
+void scenery(int cell,int x,int z,int d,int style,bool arena) {
+    int side=wallSide(cell%5,cell/5);
+    int size=87;
+    if (d==2) size=68;
+    if (d==4) size=80;
+    // Solid parapets occupy the outer corners only. Keep them first for occlusion.
+    if ((d==0 || d==2) && style!=1 && !arena) {
+        instanceOp(wallShape(),x+198*side,0,z-180,64,0);
+        instanceOp(56,x+191*side,0,z-202,42,0);
+    }
+    if (!arena && d==0 && cell%5==2) {
+        // The editable shared quay is a dock landmark, not every settlement.
+        for (int i=0; i<layoutValue(-1,0); i++) {
+            int id=layoutValue(i,0);
+            if (id>0) instanceOp(id,x+layoutValue(i,1)-160,layoutValue(i,2),z+layoutValue(i,3)-210,layoutValue(i,4),layoutValue(i,5));
+        }
+    }
+    if (!arena) {
+        int tower=skyline[d]; int feature=horizonModel[d];
+        if (style==2) { tower=horizonModel[d]; feature=skyline[d]; }
+        int lift=0;
+        if (d==4 && feature==62) lift=-30;
+        instanceOp(tower,x+162*side,0,z-143,size,side*2);
+        instanceOp(feature,x-157*side,lift,z-149,78,side*3);
+        if (d==0) instanceOp(53,x+183*side,-12,z+154,60,5);
+        if (d==4) instanceOp(62,x-186*side,-38,z+154,76,3);
+    }
+    int density=10;
+    if (d==1) density=26;
+    if (d==3) density=17;
+    if (arena) density=6;
+    for (int i=0; i<density; i++) {
+        int n=noiseValue(cell*117+i+4123*d)&2147483647;
+        int dx=112+n%116; int dz=108+(n>>10)%129;
+        if (i%2==0) dx=-dx;
+        if (i%4<2) dz=-dz;
+        int model=trees[d]; int s=36+(n>>18)%40;
+        if (d==1 && i%3==0) model=pineShape();
+        if (d==0 || d==2 || i%5==0) { model=rockShape(); s=13+n%19; }
+        if (dz>0) s=s*2/3;
+        instanceOp(model,x+dx,0,z+dz,s,n&15);
+    }
+    for (int k=-1; k<=1; k++) { if (k==0) continue;
+        instanceOp(edgeProps[d],x+k*110,0,z+79,18,2);
+        if (!arena && d==3) instanceOp(39,x+114*k,0,z-67,55,3);
+    }
+}
+void populate() {
+    int d=chapter();
+    worldOp(10,d,0,0,0,0);
+    for (int a=0; a<layoutValue(-1,0); a++) {
+        if (layoutValue(a,0)==0) { playerHeight=layoutValue(a,4); playerBase=layoutValue(a,2); }
+    }
+    bool campaign=stageID()<=75;
+    if (campaign) {
+        surfaces(d);
+        paintFloor(0,0,160,96,1);
+        for (int i=0; i<14; i++) causeway(i,2+(i+d)%3);
+    }
+    for (int j=0; j<15; j++) {
+        int cx=j%5*512+256; int cz=j/5*512+256;
+        int style=(j+d)%3;
+        if (campaign) plaza(cx/16,cz/16,d,style);
+        if (cx!=siteX || cz!=siteZ || marker(-2,0)!=0)
+            scenery(j,cx,cz,d,style,j==siteCell(14));
+    }
+    if (campaign) banks(d);
+}

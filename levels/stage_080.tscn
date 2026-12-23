@@ -1,0 +1,111 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://addons/studio_iso/level.gd" id="1"]
+[ext_resource type="Script" path="res://addons/studio_iso/marker.gd" id="2"]
+[ext_resource type="Script" path="res://actors/watch.dum" id="3"]
+
+[node name="Stage080" type="Node3D"]
+script = ExtResource("1")
+stage_id = 80
+stage_title = "The Two Oaths"
+sky = 1
+use_quay = false
+
+[node name="Player" type="Node3D" parent="."]
+position = Vector3(0, 0, 5)
+script = ExtResource("2")
+kind = 0
+
+[node name="Boss" type="Node3D" parent="."]
+position = Vector3(0, 0, -6)
+script = ExtResource("2")
+kind = 4
+boss = 1
+hp = 240
+
+[node name="Exit" type="Node3D" parent="."]
+position = Vector3(0, 0, -10)
+script = ExtResource("2")
+kind = 7
+destination = 76
+automatic_position = false
+
+[node name="Quay" type="Node3D" parent="."]
+script = ExtResource("2")
+kind = 1
+area = Vector2(12, 22)
+surface = 3
+
+[node name="AmberGate" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+script = ExtResource("2")
+kind = 2
+area = Vector2(11, 0.5)
+gate = 1
+actor_id = 301
+
+[node name="AzureGate" type="Node3D" parent="."]
+position = Vector3(0, 0, -2)
+script = ExtResource("2")
+kind = 2
+area = Vector2(11, 0.5)
+gate = 2
+actor_id = 302
+
+[node name="Amber" type="Node3D" parent="."]
+position = Vector3(-2.5, 0, 3)
+script = ExtResource("2")
+kind = 5
+model = 69
+radius = 1.875
+message = "Strike my seal to free the harbor"
+actor_id = 101
+overrides = {"door":["gate",301]}
+
+[node name="Mind" type="Node3D" parent="Amber"]
+script = ExtResource("3")
+
+[node name="Azure" type="Node3D" parent="."]
+position = Vector3(2.5, 0, 3)
+script = ExtResource("2")
+kind = 5
+model = 70
+radius = 1.875
+message = "Break my oath and take the blue key"
+actor_id = 102
+overrides = {"door":["gate",302],"dialogue":["enum=Amber,Azure",1],"hp":["int",3],"lift":["fixed",1.5]}
+
+[node name="Mind" type="Node3D" parent="Azure"]
+script = ExtResource("3")
+
+[node name="WestFlame" type="Node3D" parent="."]
+position = Vector3(-4.25, 1.4, 0.75)
+script = ExtResource("2")
+kind = 9
+fx_anchor = 1
+lamp_radius = 4.25
+
+[node name="EastFlame" type="Node3D" parent="."]
+position = Vector3(4.25, 1.4, 0.75)
+script = ExtResource("2")
+kind = 9
+fx_anchor = 1
+fx_seed = 137
+lamp_radius = 4.25
+lamp_color = Color(0.12, 0.8, 1, 1)
+fx_start_color = Color(0.12, 0.8, 1, 0.85)
+fx_end_color = Color(0.1, 0.2, 1, 0)
+
+[node name="WestPillar" type="Node3D" parent="."]
+position = Vector3(-5.5, 0, -2)
+script = ExtResource("2")
+kind = 8
+model = 10
+height = 48
+
+[node name="EastPillar" type="Node3D" parent="."]
+position = Vector3(5.5, 0, -2)
+script = ExtResource("2")
+kind = 8
+model = 10
+height = 48

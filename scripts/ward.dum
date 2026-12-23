@@ -1,0 +1,49 @@
+// Outer 24 units are a buffer between neighboring 512-unit battlefields.
+// Scene walls 0..23 belong to the terrain banks. The last four strips
+// share their inner face with the glowing veil, including during a dash.
+int warded=0;
+int wardEdge=232;
+void sealField() {
+    if (warded!=0) return;
+    int pos=wardEdge+2;
+    addWall(24,siteX-pos,siteZ,2,240,80);
+    addWall(25,siteX+pos,siteZ,2,240,80);
+    addWall(26,siteX,siteZ-pos,240,2,80);
+    addWall(27,siteX,siteZ+pos,240,2,80);
+    syncBodies();
+    warded=1;
+}
+void openField() {
+    if (warded==0) return;
+    for (int i=24; i<=27; i++) removeWall(i);
+    syncBodies();
+    warded=0;
+}
+void veil(int x,int z,int dx,int dz,int distanceToEdge) {
+    if (distanceToEdge>206) return;
+    int strength=52;
+    int wavelet=0;
+    if (configuration(1,0,0)==0) wavelet=axis(tick/2);
+    if (distanceToEdge<46) strength=84;
+    int length=144;
+    if (stageID()>75) length=wardEdge;
+    int ax=x-dx*length; int az=z-dz*length;
+    int bx=x+dx*length; int bz=z+dz*length;
+    translucentPanel(ax,az,bx,bz,49,strength+wavelet,7806);
+    translucentPanel(ax,az,bx,bz,20,strength,14333);
+    translucentPanel(ax,az,bx,bz,5,142,32767);
+    pathLine(ax,az,bx,bz,teal);
+    for (int j=0; j<length/8; j++) {
+        int i=j*16-length+8;
+        int u=x+i*dx; int v=z+i*dz;
+        int h=28+axis(i/16+tick/3);
+        translucentPanel(u,v,u+dx*2,v+dz*2,h,92,39935);
+    }
+}
+void drawWards() {
+    if (warded==0) return;
+    veil(siteX-wardEdge,siteZ,0,1,wardEdge+heroX-siteX);
+    veil(siteX+wardEdge,siteZ,0,1,wardEdge+siteX-heroX);
+    veil(siteX,siteZ-wardEdge,1,0,wardEdge+heroZ-siteZ);
+    veil(siteX,siteZ+wardEdge,1,0,wardEdge+siteZ-heroZ);
+}

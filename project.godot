@@ -1,0 +1,45 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Wick Tide"
+run/main_scene="res://quay.tscn"
+config/features=PackedStringArray("4.4")
+
+[display]
+
+window/size/viewport_width=320
+window/size/viewport_height=240
+window/size/window_width_override=640
+window/size/window_height_override=480
+window/stretch/mode="viewport"
+
+[dumlet]
+
+physics/debug_preview=true
+lighting/bank="res://assets/tide.mesh"
+editor/models=71
+editor/actor_models=[0, 46, 47]
+editor/classes="Warrior,Mage,Archer"
+editor/enemies="Goblin,Shooter,Charger,Caster"
+editor/bosses="Auto:-1,Keel:0,Nettle:1,Forge:2,Shard:3,Gale:4,Chief:5,Knight:6,Ronin:7"
+editor/patterns="Auto:-1,Charge:0,Spiral:1,Mines:2,Fan:3,Cross:4,Nova:5,Pincer:6,Breakers:7,Cage:8,Scissors:9,Flurry:10"
+editor/rig="res://rigs/keeper.tscn"
+editor/clips=["warrior", "mage", "archer"]
+editor/deploy=true
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/studio_iso/plugin.cfg")
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"

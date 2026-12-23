@@ -1,0 +1,134 @@
+// Test-only controller. Never edit campaign state to advance the route.
+void printf(string format,int a,int b,int c,int d,int e);
+int job=0;
+int packed;
+int mapped;
+int paused;
+int checked;
+int credits;
+int moveKeys(int x,int z) {
+    int key=0;
+    if (x>0) key=2;
+    if (x<0) key=1;
+    if (z>0) key=key+8;
+    if (z<0) key=key+4;
+    return key;
+}
+int goToPoint(int x,int z) {
+    x=x-heroX; z=z-heroZ;
+    if (magnitude(x)<4) x=0;
+    if (magnitude(z)<4) z=0;
+    return moveKeys(x,z);
+}
+// Estimate collision from visible enemies and current projectile trajectories.
+bool dodgeSoon(int move) {
+    int dx=0; int dz=0;
+    if ((move&1)!=0) dx=-1;
+    if ((move&2)!=0) dx=1;
+    if ((move&4)!=0) dz=-1;
+    if ((move&8)!=0) dz=1;
+    int v=stride[role]; if (dx*dz!=0) v--;
+    for (int j=0; j<8; j++) {
+        if (life[j]>0 && distance(mx[j],mz[j])<sq(22)) return true;
+    }
+    if (wind>0 && wind<=3 && pattern==0 && distance(mx[0],mz[0])<8100) return true;
+    if (rush[0]>0 && distance(mx[0],mz[0])<2601) return true;
+    for (int n=0; n<16; n++) if (timer[n]>0 && timer[n]<8 && distance(mineX[n],mineZ[n])<729) return true;
+    for (int i=0; i<48; i++) {
+        if (shotValue(i,0)==0) continue;
+        int a=shotValue(i,1)-heroX; int b=shotValue(i,2)-heroZ;
+        if (sq(a)+sq(b)>1600) continue;
+        int vx=shotValue(i,3)-4*dx*v; int vz=shotValue(i,4)-4*dz*v;
+        for (int t=1; t<=4; t++) if (sq(a+vx*t/4)+sq(b+vz*t/4)<=144) return true;
+    }
+    return false;
+}
+int pilot() {
+    if (elapsed>180000 || deaths>20 || saveError!=0) return -1;
+    if (screen!=2) {
+        if (screen==0 && credits!=0) return -1;
+        if (age<3 || age%2!=0) return 0;
+        int choice=0;
+        if (screen==0 && paused!=0) choice=1;
+        if (screen==5) { choice=3; if (checked!=0) choice=4; }
+        if (screen==13) { checked=1; return 32; }
+        if (screen==9) {
+            if (!resists(chapter())) return 64;
+            if (chapter()>0) return 32;
+            if (packed==0 && rank[1]>0) {
+                if (cursor!=1) return 2;
+                if (weapon()!=1) return 16;
+                packed=1;
+            }
+            if (cursor!=0) return 1;
+            if (weapon()!=0) return 16;
+            packed=2; return 32;
+        }
+        if (screen==10) {
+            if (age<8) return 2;
+            mapped=1; return 32;
+        }
+        if (screen==8) credits=1;
+        if (screen==8 || screen==1 || screen==4 || screen==7) return 16;
+        if (screen==11) choice=1;
+        if (screen==12) choice=job;
+        if (screen==6 && job==1) choice=1;
+        if (screen==3) {
+            if (room/3%4==1) choice=1;
+            if (room/3%4==3) choice=2;
+        }
+        if (cursor==choice) return 16;
+        return 8;
+    }
+    if (!resists(chapter())) return 512;
+    if (room==1 && paused==0) { paused=1; return 256; }
+    if (room==1 && packed==0 && tick>3) return 512;
+    if (room==1 && mapped==0 && tick>7) return 1024;
+    if (room==2 && job==1 && deaths==0) return 0;
+    if (wave==waves()) {
+        if (completed<required) {
+            if (distance(goalX,goalZ)<441) return 0;
+            return goToPoint(goalX,goalZ);
+        }
+        if (room%15==14 && distance(exitX,exitZ)<1089) return tick%2*16;
+        return goToPoint(exitX,exitZ);
+    }
+    int key=16;
+    int n=findTarget(projectile());
+    if (n<0) return goToPoint(siteX,siteZ);
+    int x=mx[n]-heroX; int z=mz[n]-heroZ; int d=sq(x)+sq(z);
+    int radius=126; int evade=60;
+    if (role!=0) evade=52+deaths%4*6;
+    int kite=reachList[itemRow(weapon())]-5;
+    if (role==0) { radius=57; evade=26; }
+    if (pulse==0 && d<sq(radius)) key=key+64;
+    if (hp<maximum() && flasks>0 && (role!=0 || hp*2<maximum())) key=key+128;
+    int v=x;
+    if (d<sq(evade)) {
+        x=-z-v; z=v-z;
+        if (dash==0 && d<625) key=key+32;
+    } else if (d<sq(kite)) { x=-z; z=v; }
+    if (role>0 && deaths%2!=0 && d<sq(kite)) {
+        x=mz[n]-heroZ; z=-v;
+        if (d<sq(evade)) { x=x-v; z=z-(mz[n]-heroZ); }
+    }
+    if ((!boss() || role==0) && (role==0 || d>sq(58))) {
+        if (heroX<siteX-109 && x<0) x=1;
+        if (heroX>siteX+109 && x>0) x=-1;
+        if (heroZ<siteZ-92 && z<0) z=1;
+        if (heroZ>siteZ+92 && z>0) z=-1;
+    }
+    if (magnitude(x)<=magnitude(z)/2) x=0;
+    else if (magnitude(z)<=magnitude(x)/2) z=0;
+    int move=moveKeys(x,z);
+    if (role>0 && guard<=1 && dash==0 && dodgeSoon(move)) key=key|32;
+    return key+move;
+}
+int recordInput() {
+    int key=pilot();
+    printf("%d %d %d %d %d ",key,screen,age,room,tick);
+    printf("%d %d %d %d %d ",heroX,heroZ,hp,xp,wave);
+    printf("%d %d %d %d %d ",role,charge,weapon(),mx[0],mz[0]);
+    printf("%d %d %d %d\n",life[0],seed,seenAttacks,bossCount,0);
+    return key;
+}

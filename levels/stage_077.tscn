@@ -1,0 +1,102 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://addons/studio_iso/level.gd" id="1"]
+[ext_resource type="Script" path="res://addons/studio_iso/marker.gd" id="2"]
+
+[node name="Stage077" type="Node3D"]
+script = ExtResource("1")
+stage_id = 77
+stage_title = "The Needle Gate"
+sky = 2
+use_quay = false
+
+[node name="Player" type="Node3D" parent="."]
+position = Vector3(0, 0, 4)
+script = ExtResource("2")
+kind = 0
+preview_class = 2
+radius = 0.375
+
+[node name="Door" type="Node3D" parent="."]
+script = ExtResource("2")
+kind = 2
+area = Vector2(10, 0.0625)
+collision_height = 2.0
+gate = 1
+
+[node name="Open" type="Node3D" parent="."]
+position = Vector3(-3, 0, 3)
+script = ExtResource("2")
+kind = 6
+sensor_shape = 1
+radius = 1.0
+value = 1
+
+[node name="Cross" type="Node3D" parent="."]
+position = Vector3(0, 0, -2)
+script = ExtResource("2")
+kind = 6
+area = Vector2(8, 1)
+sensor_shape = 2
+effect = 1
+value = 5
+
+[node name="Watch" type="Node3D" parent="."]
+position = Vector3(2, 0, 4)
+script = ExtResource("2")
+kind = 5
+model = 68
+message = "Green switch on left opens the red gate"
+
+[node name="Shooter" type="Node3D" parent="."]
+position = Vector3(0, 0, -4)
+script = ExtResource("2")
+kind = 3
+enemy = 1
+hp = 60
+
+[node name="Boss" type="Node3D" parent="."]
+position = Vector3(0, 0, -6)
+script = ExtResource("2")
+kind = 4
+pattern = 0
+
+[node name="Exit" type="Node3D" parent="."]
+position = Vector3(0, 0, -10)
+script = ExtResource("2")
+kind = 7
+
+[node name="WestTorch" type="Node3D" parent="."]
+position = Vector3(-5, 1.4, 0.25)
+script = ExtResource("2")
+kind = 9
+fx_anchor = 1
+
+[node name="EastTorch" type="Node3D" parent="."]
+position = Vector3(5, 1.4, 0.25)
+script = ExtResource("2")
+kind = 9
+fx_anchor = 1
+fx_seed = 101
+
+[node name="Spring" type="Node3D" parent="."]
+position = Vector3(-3, 0, 3)
+script = ExtResource("2")
+kind = 9
+fx_shape = 1
+fx_rate = 12
+fx_lifetime_ticks = 22
+fx_min_speed = 6
+fx_max_speed = 12
+fx_start_color = Color(0.22, 1, 0.87, 0.8)
+fx_end_color = Color(0.1, 0.5, 1, 0)
+fx_blend = 0
+
+[node name="MoonWell" type="Node3D" parent="."]
+position = Vector3(-3, 0.875, 3)
+script = ExtResource("2")
+kind = 10
+lamp_radius = 4.5
+lamp_color = Color(0.1, 0.8, 1, 1)
+lamp_power = 120
+lamp_dynamic = false

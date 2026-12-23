@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "id": "wick",
+  "title": "Wick Tide",
+  "backdrop": "assets/title.png",
+  "archive": "wick-tide",
+  "entry": "tide.dum",
+  "start": 1,
+  "required": 75,
+  "models": 71,
+  "editor_preview": true,
+  "bank": "tide.mesh",
+  "layout": "quay.tscn",
+  "rig": "rigs/keeper.tscn",
+  "save": "tide.sav",
+  "prefs": "wick.cfg",
+  "licenses": ["FONT-LICENSE.txt","WICK-FONT-LICENSE.txt"]
+}

@@ -1,0 +1,49 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://addons/studio_iso/level.gd" id="1"]
+[ext_resource type="Script" path="res://addons/studio_iso/marker.gd" id="2"]
+
+[node name="Stage003" type="Node3D"]
+script = ExtResource("1")
+stage_id = 3
+stage_title = "Quay 03"
+use_quay = true
+
+[node name="Player" type="Node3D" parent="."]
+position = Vector3(0, 0, 4.375)
+script = ExtResource("2")
+kind = 0
+
+[node name="Boss" type="Node3D" parent="."]
+position = Vector3(0, 0, -5.3125)
+script = ExtResource("2")
+kind = 4
+
+[node name="Exit" type="Node3D" parent="."]
+position = Vector3(0, 0, -9)
+script = ExtResource("2")
+kind = 7
+automatic_position = true
+
+[node name="Landmark" type="Node3D" parent="."]
+position = Vector3(-7.125, 0, -4.0625)
+script = ExtResource("2")
+kind = 8
+model = 54
+height = 62
+rotation = Vector3(0, 0.7853981634, 0)
+
+[node name="LoadingPier" type="Node3D" parent="."]
+position = Vector3(0.0, 0, 1.0)
+script = ExtResource("2")
+kind = 1
+area = Vector2(18, 2)
+surface = 3
+
+[node name="PathLight" type="Node3D" parent="."]
+position = Vector3(-5.75, 2, -3.25)
+script = ExtResource("2")
+kind = 10
+lamp_color = Color(1.0, 0.701961, 0.329412, 1.0)
+lamp_radius = 6.25
+lamp_power = 175

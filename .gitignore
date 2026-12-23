@@ -12,3 +12,4 @@ benchmark.txt
 __pycache__/
 *.pyc
 benchmark.flag
+*.log

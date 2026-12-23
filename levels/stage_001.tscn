@@ -1,0 +1,56 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://addons/studio_iso/level.gd" id="1"]
+[ext_resource type="Script" path="res://addons/studio_iso/marker.gd" id="2"]
+
+[node name="Stage001" type="Node3D"]
+script = ExtResource("1")
+stage_id = 1
+stage_title = "Quay 01"
+use_quay = true
+
+[node name="Player" type="Node3D" parent="."]
+position = Vector3(0, 0, 4.375)
+script = ExtResource("2")
+kind = 0
+
+[node name="Boss" type="Node3D" parent="."]
+position = Vector3(0, 0, -5.3125)
+script = ExtResource("2")
+kind = 4
+
+[node name="Exit" type="Node3D" parent="."]
+position = Vector3(0, 0, -9)
+script = ExtResource("2")
+kind = 7
+automatic_position = true
+
+[node name="LanternPier" type="Node3D" parent="."]
+position = Vector3(5, 0, 4.75)
+script = ExtResource("2")
+kind = 7
+optional = true
+destination = 76
+
+[node name="QuayLantern" type="Node3D" parent="."]
+position = Vector3(4, 1.5, -2)
+script = ExtResource("2")
+kind = 9
+fx_anchor = 1
+lamp_radius = 5.5
+lamp_power = 155
+
+[node name="Landmark" type="Node3D" parent="."]
+position = Vector3(-6.875, 0, -3.3125)
+script = ExtResource("2")
+kind = 8
+model = 54
+height = 55
+rotation = Vector3(0, -0.7853981634, 0)
+
+[node name="LoadingPier" type="Node3D" parent="."]
+position = Vector3(0.0, 0, -3.0)
+script = ExtResource("2")
+kind = 1
+area = Vector2(18, 2)
+surface = 3

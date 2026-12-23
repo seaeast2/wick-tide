@@ -1,0 +1,128 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://addons/studio_iso/level.gd" id="1"]
+[ext_resource type="Script" path="res://addons/studio_iso/marker.gd" id="2"]
+
+[node name="Stage030" type="Node3D"]
+script = ExtResource("1")
+stage_id = 30
+stage_title = "Root Gate"
+use_quay = true
+
+[node name="Player" type="Node3D" parent="."]
+position = Vector3(0, 0, 4.375)
+script = ExtResource("2")
+kind = 0
+
+[node name="Boss" type="Node3D" parent="."]
+position = Vector3(0, 0, -5.3125)
+script = ExtResource("2")
+kind = 4
+
+[node name="Exit" type="Node3D" parent="."]
+position = Vector3(0, 0, -9)
+script = ExtResource("2")
+kind = 7
+automatic_position = true
+
+[node name="Courtyard" type="Node3D" parent="."]
+position = Vector3(0.0, 0, 0.0)
+script = ExtResource("2")
+kind = 1
+area = Vector2(14, 14)
+surface = 0
+
+[node name="Procession" type="Node3D" parent="."]
+position = Vector3(0.0, 0, 0.0)
+script = ExtResource("2")
+kind = 1
+area = Vector2(4, 19)
+surface = 3
+
+[node name="RootArch" type="Node3D" parent="."]
+position = Vector3(0.0, 0, -10.0625)
+script = ExtResource("2")
+kind = 8
+model = 57
+height = 104
+rotation = Vector3(0, 0.0, 0)
+
+[node name="Canopy0" type="Node3D" parent="."]
+position = Vector3(-8.3125, 0, -6.3125)
+script = ExtResource("2")
+kind = 8
+model = 28
+height = 110
+rotation = Vector3(0, 0.0, 0)
+
+[node name="Canopy2" type="Node3D" parent="."]
+position = Vector3(8.3125, 0, -6.3125)
+script = ExtResource("2")
+kind = 8
+model = 28
+height = 110
+rotation = Vector3(0, 0.0, 0)
+
+[node name="WestPillar" type="Node3D" parent="."]
+position = Vector3(-8.625, 0, -4.5625)
+script = ExtResource("2")
+kind = 8
+model = 28
+height = 70
+rotation = Vector3(0, 0.0, 0)
+
+[node name="WestCover" type="Node3D" parent="."]
+position = Vector3(-8.625, 0, -4.5625)
+script = ExtResource("2")
+kind = 2
+area = Vector2(1.5, 1.5)
+
+[node name="WestLight" type="Node3D" parent="."]
+position = Vector3(-6.4375, 2, -4.5625)
+script = ExtResource("2")
+kind = 10
+lamp_color = Color(0.635294, 0.937255, 0.462745, 1.0)
+lamp_radius = 6.25
+lamp_power = 123
+
+[node name="WestSparks" type="Node3D" parent="."]
+position = Vector3(-8.625, 2.8, -4.5625)
+script = ExtResource("2")
+kind = 9
+fx_start_color = Color(0.635294, 0.937255, 0.462745, 0.627451)
+fx_rate = 8
+fx_burst = 2
+fx_lifetime_ticks = 20
+fx_seed = 10
+
+[node name="EastPillar" type="Node3D" parent="."]
+position = Vector3(8.625, 0, -4.5625)
+script = ExtResource("2")
+kind = 8
+model = 28
+height = 70
+rotation = Vector3(0, 0.0, 0)
+
+[node name="EastCover" type="Node3D" parent="."]
+position = Vector3(8.625, 0, -4.5625)
+script = ExtResource("2")
+kind = 2
+area = Vector2(1.5, 1.5)
+
+[node name="EastLight" type="Node3D" parent="."]
+position = Vector3(6.4375, 2, -4.5625)
+script = ExtResource("2")
+kind = 10
+lamp_color = Color(0.635294, 0.937255, 0.462745, 1.0)
+lamp_radius = 6.25
+lamp_power = 123
+
+[node name="EastSparks" type="Node3D" parent="."]
+position = Vector3(8.625, 2.8, -4.5625)
+script = ExtResource("2")
+kind = 9
+fx_start_color = Color(0.635294, 0.937255, 0.462745, 0.627451)
+fx_rate = 8
+fx_burst = 2
+fx_lifetime_ticks = 20
+fx_seed = 12

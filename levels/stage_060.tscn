@@ -1,0 +1,138 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://addons/studio_iso/level.gd" id="1"]
+[ext_resource type="Script" path="res://addons/studio_iso/marker.gd" id="2"]
+
+[node name="Stage060" type="Node3D"]
+script = ExtResource("1")
+stage_id = 60
+stage_title = "Glass Shrine"
+use_quay = true
+sky = 1
+
+[node name="Player" type="Node3D" parent="."]
+position = Vector3(0, 0, 4.375)
+script = ExtResource("2")
+kind = 0
+
+[node name="Boss" type="Node3D" parent="."]
+position = Vector3(0, 0, -5.3125)
+script = ExtResource("2")
+kind = 4
+
+[node name="Exit" type="Node3D" parent="."]
+position = Vector3(0, 0, -9)
+script = ExtResource("2")
+kind = 7
+automatic_position = true
+
+[node name="ReflectingHall" type="Node3D" parent="."]
+position = Vector3(0.0, 0, 0.0)
+script = ExtResource("2")
+kind = 1
+area = Vector2(16, 14)
+surface = 0
+
+[node name="GlassAisle" type="Node3D" parent="."]
+position = Vector3(0.0, 0, 0.0)
+script = ExtResource("2")
+kind = 1
+area = Vector2(5, 18)
+surface = 3
+
+[node name="Shrine" type="Node3D" parent="."]
+position = Vector3(0.0, 0, -10.375)
+script = ExtResource("2")
+kind = 8
+model = 61
+height = 114
+rotation = Vector3(0, 0.0, 0)
+
+[node name="Spire0" type="Node3D" parent="."]
+position = Vector3(-6.8125, 0, -7.4375)
+script = ExtResource("2")
+kind = 8
+model = 39
+height = 95
+rotation = Vector3(0, 0.0, 0)
+
+[node name="Spire2" type="Node3D" parent="."]
+position = Vector3(6.8125, 0, -7.4375)
+script = ExtResource("2")
+kind = 8
+model = 39
+height = 95
+rotation = Vector3(0, 0.0, 0)
+
+[node name="WestPillar" type="Node3D" parent="."]
+position = Vector3(-8.6875, 0, -3.75)
+script = ExtResource("2")
+kind = 8
+model = 30
+height = 62
+rotation = Vector3(0, 0.0, 0)
+
+[node name="WestCover" type="Node3D" parent="."]
+position = Vector3(-8.6875, 0, -3.75)
+script = ExtResource("2")
+kind = 2
+area = Vector2(1.5, 1.5)
+
+[node name="WestLight" type="Node3D" parent="."]
+position = Vector3(-6.5, 2, -3.75)
+script = ExtResource("2")
+kind = 10
+lamp_color = Color(0.388235, 0.870588, 1.0, 1.0)
+lamp_radius = 6.25
+lamp_power = 123
+
+[node name="WestSparks" type="Node3D" parent="."]
+position = Vector3(-8.6875, 2.8, -3.75)
+script = ExtResource("2")
+kind = 9
+fx_start_color = Color(0.388235, 0.870588, 1.0, 0.627451)
+fx_rate = 8
+fx_burst = 2
+fx_lifetime_ticks = 20
+fx_seed = 12
+
+[node name="EastPillar" type="Node3D" parent="."]
+position = Vector3(8.6875, 0, -3.75)
+script = ExtResource("2")
+kind = 8
+model = 30
+height = 62
+rotation = Vector3(0, 0.0, 0)
+
+[node name="EastCover" type="Node3D" parent="."]
+position = Vector3(8.6875, 0, -3.75)
+script = ExtResource("2")
+kind = 2
+area = Vector2(1.5, 1.5)
+
+[node name="EastLight" type="Node3D" parent="."]
+position = Vector3(6.5, 2, -3.75)
+script = ExtResource("2")
+kind = 10
+lamp_color = Color(0.388235, 0.870588, 1.0, 1.0)
+lamp_radius = 6.25
+lamp_power = 123
+
+[node name="EastSparks" type="Node3D" parent="."]
+position = Vector3(8.6875, 2.8, -3.75)
+script = ExtResource("2")
+kind = 9
+fx_start_color = Color(0.388235, 0.870588, 1.0, 0.627451)
+fx_rate = 8
+fx_burst = 2
+fx_lifetime_ticks = 20
+fx_seed = 14
+
+[node name="MoonPool" type="Node3D" parent="."]
+position = Vector3(0, 2, -5.25)
+script = ExtResource("2")
+kind = 10
+lamp_color = Color(0.45, 0.8, 1, 1)
+lamp_radius = 6.5
+lamp_power = 109
+lamp_flicker = 4

@@ -1,0 +1,94 @@
+void hurtMob(int i,int power) {
+    if (life[i]<=0) return;
+    lastDamage=power; damageAge=9; damageX=mx[i]; damageZ=mz[i];
+    flash[i]=3; life[i]=life[i]-power;
+    emitFx(mx[i],14,mz[i],role,5);
+    if (life[i]>0) return;
+    removeBody(i);
+    if (kind[i]>=4) { emitFx(mx[i],18,mz[i],3,28); dropRelic(mx[i],mz[i]); }
+    else emitFx(mx[i],18,mz[i],3,8);
+    playSound(5);
+    for (int j=0; j<32; j++) {
+        if (ttl[j]==0) { gemX[j]=mx[i]; gemZ[j]=mz[i]; ttl[j]=130; return; }
+    }
+}
+void skill(int power,int radius) {
+    skillRadius=radius; skillX=heroX; skillZ=heroZ;
+    int aim=findTarget(projectile());
+    if (role==1 && aim>=0 && distance(mx[aim],mz[aim])<=25281) { skillX=mx[aim]; skillZ=mz[aim]; }
+    if (role==2) skillRadius=skillRadius+80;
+    if (charge==100) { charge=0; boost=18; skillRadius=skillRadius+23; power=power*3/2; }
+    ring=11; playSound(4);
+    if (role==0) emitFx(skillX,8,skillZ,3,20);
+    else emitFx(skillX,8,skillZ,role,20);
+    for (int i=0; i<8; i++) {
+        if (life[i]>0 && sq(mx[i]-skillX)+sq(mz[i]-skillZ)<=sq(skillRadius) && canTarget(i,projectile())!=0) {
+            if (role==1) { chill[i]=30; if (boost!=0) chill[i]=60; }
+            if (role==2 && i!=aim) hurtMob(i,power/2);
+            else hurtMob(i,power);
+        }
+    }
+}
+void arc(int i,int damage) {
+    arcX[arcs]=mx[i]; arcZ[arcs]=mz[i]; arcs++;
+    hurtMob(i,damage);
+}
+// Hold the attack origin and equipment constant throughout the visible trail.
+int swingX;
+int swingZ;
+int swingWeapon;
+int swingReach;
+int swingRank;
+void attack(int power) {
+    if (guards!=0) {
+        for (int j=0; j<markerCount(); j++) {
+            if (marker(j,0)==5 && nearMarker(j)!=0 && nodeValue(j,0)>0) {
+                sealAction=1; strike=speedList[itemRow(weapon())];
+            }
+        }
+    }
+    int target=findTarget(projectile());
+    if (target<0) return;
+    int id=weapon(); int reach=reachList[itemRow(id)];
+    int dx=mx[target]-heroX; int dz=mz[target]-heroZ; int d=sq(dx)+sq(dz);
+    if (d>sq(reach)) return;
+    swingX=heroX; swingZ=heroZ; swingWeapon=id; swingRank=rank[id]; swingReach=reach;
+    tx=mx[target]; tz=mz[target];
+    strike=speedList[itemRow(id)];
+    if (role==0) { if (d<=900) gain(20); else gain(9); }
+    if (role==2) { if (d>=4900) gain(17); else gain(6); }
+    heading=direction(dx,dz); beam=6; playSound(1); arcs=0;
+    emitFx(tx,14,tz,role,2+2*swingRank);
+    if (id==0) {
+        if (role==0 && d<=900) power=power+power/2;
+        if (role==1) chill[target]=15;
+        if (role==2 && d>=4900) power=power+power/4;
+    }
+    hurtMob(target,power);
+    int spread=0;
+    if (role==2) spread=rank[id]-1;
+    if ((id==0 || id==5) && spread<=0) return;
+    int chain=-1; int best=1601;
+    if (role==0) best=785;
+    for (int i=0; i<8; i++) {
+        if (i!=target && life[i]>0 && canTarget(i,projectile())!=0) {
+            int x=mx[i]-heroX; int z=mz[i]-heroZ;
+            int span=sq(x)+sq(z);
+            if (span>sq(reach)) continue;
+            int impact=sq(x-dx)+sq(z-dz);
+            int dot=x*dx+z*dz; int cross=x*dz-z*dx;
+            // Increase cone slope by 1/3 per upgrade. Sweep bows start at 45 degrees.
+            int width=spread;
+            if (id==1) width=width+3;
+            bool fan=spread>0 && dot>0 && 3*magnitude(cross)<=dot*width;
+            bool sweep=id==1 && dot>0 && dot>=magnitude(cross);
+            bool pierce=id==4 && dot>0 && sq(cross)<=64*d;
+            bool blast=id==3 && impact<=784;
+            if (sweep || pierce || blast) arc(i,power*2/3);
+            else if (fan) arc(i,power/2);
+            else if (id==2 && impact<best) { best=impact; chain=i; }
+        }
+    }
+    if (chain<0 && id==2 && kind[target]>=4) hurtMob(target,power/3);
+    if (chain>=0) arc(chain,power*3/4);
+}

@@ -1,0 +1,139 @@
+// Each chapter connects fifteen sites. Godot markers override defaults.
+int door;
+int portal;
+int[] routesX = new int[] {57,244,72,238,160};
+int[] routesZ = new int[] {145,264,270,135,210};
+int[] groups = new int[8];
+// Physical cells are row-major. Each voyage visits each cell once, on foot.
+int[] harborRoute = new int[] {10,11,12,13,14,9,8,7,6,5,0,1,2,3,4};
+int[] groveRoute = new int[] {14,9,4,3,8,13,12,7,2,1,6,11,10,5,0};
+int[] kilnRoute = new int[] {0,1,6,5,10,11,12,7,2,3,8,13,14,9,4};
+int[] reefRoute = new int[] {4,9,8,3,2,7,6,1,0,5,10,11,12,13,14};
+int[] skyRoute = new int[] {10,5,0,1,2,3,4,9,8,7,6,11,12,13,14};
+int siteCell(int i) {
+    int d=chapter();
+    if (d==1) return groveRoute[i];
+    if (d==2) return kilnRoute[i];
+    if (d==3) return reefRoute[i];
+    if (d==4) return skyRoute[i];
+    return harborRoute[i];
+}
+int siteAtX(int i) { return 256+512*(siteCell(i)%5); }
+int siteAtZ(int i) { return 256+512*(siteCell(i)/5); }
+int wallSide(int col,int row) {
+    if (((col+row+chapter())&1)!=0) return 1;
+    return -1;
+}
+int cacheX(int i) { return i%5*512+256-171*wallSide(i%5,i/5); }
+int cacheZ(int i) { return i/5*512+191; }
+void beacon() {
+    int i=(room*3+completed)%5;
+    goalX=siteX+routesX[i]-160; goalZ=siteZ+routesZ[i]-210;
+    holdTicks=0;
+}
+void locate() {
+    int cell=room%15;
+    siteX=siteAtX(cell); siteZ=siteAtZ(cell);
+    guards=sceneOpen(stageID(),siteX,siteZ);
+    warded=0;
+    populate();
+    leader=firstMarker(4); door=-1; portal=-1;
+    for (int i=0; i<markerCount(); i++) {
+        if (marker(i,0)==7) {
+            if (marker(i,4)==0) door=i;
+            else portal=i;
+        }
+    }
+    if (cell==14) { exitX=siteX; exitZ=siteZ-130; }
+    else { exitX=siteAtX(cell+1); exitZ=siteAtZ(cell+1); }
+    if (door>=0 && marker(door,5)==0) {
+        exitX=siteX+marker(door,1); exitZ=siteZ+marker(door,2);
+    }
+    for (int j=0; j<15; j++) {
+        groupItem(11,cacheX(j),cacheZ(j),21,1);
+
+    }
+    syncBodies();
+}
+void clearHazards() {
+    clearShots();
+    for (int i=0; i<16; i++) timer[i]=0;
+}
+void resetRoom(int walking) {
+    shotSequence=0; harmKind=0; fatalColor=0;
+    blocking=0; parryWindow=0; parryDelay=0; shieldDelay=0; deflected=0;
+    for (int i=0; i<8; i++) {
+        life[i]=0; mx[i]=0; mz[i]=0;
+    }
+    for (int j=0; j<32; j++) ttl[j]=0;
+    clearHazards();
+    completed=0; dropAge=0; arcs=0; inventoryNotice=0;
+    if (walking==0) foundTimer=0;
+    required=room%3+1;
+    if (room%3==0) required=0;
+    locate(); beacon(); cacheFlash=0; wind=0; spin=0; opened=0; triggered=0;
+    int start=firstMarker(0);
+    int px=marker(start,1); int pz=marker(start,2);
+    if (walking==0 || warp!=0 || px!=0 || pz!=70 || blocked(heroX,heroZ)!=0) {
+        warp=0; heroX=siteX+px; heroZ=siteZ+pz;
+        if (blocked(heroX,heroZ)!=0) { heroX=siteX; heroZ=siteZ; }
+        heading=0;
+        if (restored!=0) { cacheFlash=64; restored=0; }
+    }
+    if (guards>0) required=0;
+    putBody(-1,heroX,heroZ,start,1);
+    charge=0; boost=0; dashFrames=0;
+    camX=heroX; camZ=heroZ; walk=0; ring=0; hit=0; beam=0; pickup=0; tick=0; damageAge=0;
+}
+void makeGroup(int count,int vitality) {
+    seed=1234+room*73+wave*89;
+    int a=roll(16); int authored=0;
+    if (!boss()) {
+        for (int j=0; j<markerCount(); j++) {
+            if (marker(j,0)==3 && marker(j,4)==wave+1) {
+                for (int r=0; r<marker(j,5); r++) { groups[authored]=j; authored++; }
+            }
+        }
+        if (authored>0) count=authored;
+    }
+    for (int i=0; i<count; i++) {
+        int dir=(a+16*i/count)&15;
+        int k=(i+room+wave)%4;
+        if (chapter()==0) k=k%2;
+        int x=siteX+axis(dir)*9; int z=siteZ+axis(dir+4)*8;
+        if (distance(x,z)<3025) { x=2*siteX-x; z=2*siteZ-z; }
+        if (room%3==2 && wave==1) { k=0; if (chapter()>0) k=2; }
+        int source=-1;
+        if (boss()) {
+            k=4+bossKind(); resetBoss(); x=siteX; z=siteZ-85; source=leader;
+        } else if (authored>0) source=groups[i];
+        if (source>=0) {
+            x=siteX+marker(source,1); z=siteZ+marker(source,2);
+            if (!boss()) {
+                k=marker(source,3);
+                if (i>0 && groups[i-1]==source && blocked(x+axis(dir),z+axis(dir+4))==0) {
+                    x=x+axis(dir); z=z+axis(dir+4);
+                }
+            }
+        }
+        int health=vitality;
+        if (k==1) health=vitality*3/4;
+        if (source>=0) {
+            int overrideHP=marker(source,6);
+            if (boss()) overrideHP=marker(source,5);
+            if (overrideHP>0) health=overrideHP;
+        }
+        mx[i]=x; mz[i]=z; life[i]=health; full[i]=health;
+        kind[i]=k; delay[i]=25+i*7; angle[i]=0; flash[i]=0; rush[i]=0; chill[i]=0;
+        putBody(i,x,z,source,1);
+    }
+    syncBodies();
+}
+int transfer(int pressed,int ready) {
+    if (gateReady()==0) return 0;
+    if (completed==required && portal>=0 && (pressed&16)!=0 && distance(siteX+marker(portal,1),siteZ+marker(portal,2))<1024) {
+        recoverDrop(); sceneID=marker(portal,3); return 1;
+    }
+    if (ready!=0 && door>=0 && marker(door,3)!=0) { sceneID=marker(door,3); return 1; }
+    return 0;
+}

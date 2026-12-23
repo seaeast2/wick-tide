@@ -1,0 +1,178 @@
+// Movement requests are resolved by the engine's swept collision system.
+int larger(int x,int z) {
+    if (magnitude(x)>magnitude(z)) return magnitude(x);
+    return magnitude(z);
+}
+void follow(int keys,int speed) {
+    int dx=0; int dz=0;
+    if ((keys&2)!=0) dx++;
+    if ((keys&1)!=0) dx--;
+    if ((keys&8)!=0) dz++;
+    if ((keys&4)!=0) dz--;
+    tick++; contactBegin();
+    if (role==1 && tick%2==0) gain(1);
+    if (boost>0) boost--;
+    if (dashFrames>0) dashFrames--;
+    if (beam>0) beam--;
+    if (damageAge>0) damageAge--;
+    if (hit>0) hit--;
+    if (ring>0) ring--;
+    if (pickup>0) pickup--;
+    walk=0;
+    if (dx!=0 || dz!=0) {
+        walk=1;
+        if (beam==0) heading=direction(dx,dz);
+        if (dx!=0 && dz!=0) {
+            if (speed==2) speed=1+tick%2;
+            else speed=(speed*3+1)/4;
+        }
+        slide(-1,dx*speed,dz*speed); heroX=bodyX(-1); heroZ=bodyZ(-1);
+    }
+    if (dashFrames>0) emitFx(heroX,2,heroZ,4,3);
+    camX=camX+(heroX+dx*17-camX)/4;
+    camZ=camZ+(heroZ+dz*14-16-camZ)/4;
+    if (warded!=0) {
+        if (camX>siteX+202) camX=siteX+202;
+        if (camX<siteX-202) camX=siteX-202;
+    }
+}
+int treasures() {
+    int cell=(heroZ>>9)*5+(heroX>>9);
+    if (cacheFlash>0) cacheFlash--;
+    if (foundTimer>0) foundTimer--;
+    if (dropAge>0) {
+        dropAge++;
+        if (dropAge>=55 || distance(dropX,dropZ)<529) recoverDrop();
+    }
+    if ((caches&(1<<cell))==0 && distance(cacheX(cell),cacheZ(cell))<676) {
+        caches=caches|(1<<cell); cacheFlash=32;
+        receive((cell*7+chapter()*5+6)%12);
+        return 24;
+    }
+    return 0;
+}
+int enemy(int i) {
+    int oldX=mx[i]; int oldZ=mz[i];
+    int a=heroX-oldX; int b=heroZ-oldZ; int k=kind[i]; int d=sq(a)+sq(b);
+    if (flash[i]>0) flash[i]=flash[i]-1;
+    if (chill[i]>0) chill[i]=chill[i]-1;
+    // Ice roots regular enemies. Bosses still attack and turn.
+    if (role==1 && k<4 && chill[i]>0 && d>=225) return 0;
+    if (rush[i]==0) angle[i]=direction(a,b);
+    if (k>=4) bossTick(i);
+    else {
+        delay[i]=delay[i]-1;
+        if (delay[i]<=0) {
+            if (k==1) fire(oldX,oldZ,angle[i]);
+            if (k==2) rush[i]=18;
+            if (k==3) warnAt(heroX,heroZ);
+            delay[i]=50+roll(24);
+        }
+    }
+    int x=oldX; int z=oldZ;
+    if (rush[i]>0) {
+        rush[i]=rush[i]-1;
+        if (rush[i]<10) { x=x+axis(angle[i])/2; z=z+axis(angle[i]+4)/2; }
+    } else if (wind==0 && d>100 && ((k!=1 && k!=3) || d>7396)) {
+        if ((chill[i]==0 || tick%2!=0) && (k==0 || (tick+i)%3!=0)) {
+            int m=larger(a,b);
+            x=x+a/m; z=z+b/m;
+        }
+    }
+    for (int j=0; j<i; j++) {
+        if (life[j]>0 && sq(x-mx[j])+sq(z-mz[j])<441) {
+            if (x>=mx[j]) x=x+2; else x=x-2;
+            if (z>=mz[j]) z++; else z--;
+        }
+    }
+    slide(i,x-oldX,z-oldZ); mx[i]=bodyX(i); mz[i]=bodyZ(i);
+    if (z!=oldZ && mz[i]==oldZ && blocked(mx[i],z)!=0) {
+        int side=wallSide(oldX>>9,oldZ>>9);
+        if ((oldX&511)<256+side*171) slide(i,-2,0);
+        else slide(i,2,0);
+        mx[i]=bodyX(i); mz[i]=bodyZ(i);
+    }
+    if (k>=4 && d<625 && canStrike(i)!=0) return 19;
+    if (k<4 && d<225 && canStrike(i)!=0) return 10;
+    return 0;
+}
+int collectGems(int alive) {
+    int reward=0;
+    for (int i=0; i<32; i++) {
+        if (ttl[i]>0) {
+            int x=gemX[i]; int z=gemZ[i];
+            if (distance(x,z)<2304 || ttl[i]<95 || alive==0) {
+                int m=larger(heroX-x,heroZ-z);
+                if (m!=0) {
+                    gemX[i]=x+6*(heroX-x)/m; gemZ[i]=z+6*(heroZ-z)/m;
+                }
+            }
+            ttl[i]=ttl[i]-1;
+            if (distance(gemX[i],gemZ[i])<100 || ttl[i]==0) {
+                ttl[i]=0; reward++; pickup=8;
+            }
+        }
+    }
+    return reward;
+}
+int events() {
+    int mask=contactEnd(sealAction); sealAction=0;
+    int total=0;
+    if (mask==0) return 0;
+    for (int i=0; i<markerCount(); i++) {
+        if ((mask&(1<<i))!=0 && (triggered&(1<<i))==0) {
+            triggered=triggered|(1<<i);
+            emitFx(siteX+marker(i,1),3,siteZ+marker(i,2),6,16);
+            if (marker(i,3)!=0) total=total+marker(i,4);
+            else { int key=marker(i,4); opened=opened|(1<<key); openGate(key); }
+        }
+    }
+    return total;
+}
+int world(int keys,int speed) {
+    follow(keys,speed);
+    harmKind=0; fatalColor=0;
+    int hurt=0; int total=treasures(); int alive=0;
+    for (int i=0; i<8; i++) {
+        if (life[i]>0) {
+            alive++; int damage=enemy(i);
+            if (damage!=0) {
+                harmKind=1; hurt=damage;
+            }
+        }
+    }
+    syncBodies();
+    if (alive>0 && chapter()>0 && tick%(112-chapter()*13)==0) warnAt(heroX,heroZ);
+    if (stepShots()>0) {
+        int tags=shotHits();
+        if (tags>1) {
+            for (int e=1; e<=4; e++) {
+                if ((tags&(1<<e))!=0 && !resists(e)) fatalColor=e;
+            }
+        }
+        if (hurt==0) { hurt=10; harmKind=2; }
+    }
+    for (int j=0; j<16; j++) {
+        if (timer[j]>0) {
+            timer[j]=timer[j]-1;
+            if (hurt==0 && timer[j]<5 && distance(mineX[j],mineZ[j])<576) { hurt=16; harmKind=3; }
+        }
+    }
+    total=total+collectGems(alive);
+    if (completed<required && distance(goalX,goalZ)<529) {
+        holdTicks++;
+        if (room%3!=1 || holdTicks>=28) {
+            completed++; beacon(); total=total+3; playSound(3); clearShots();
+        }
+    }
+    total=total+events();
+    int flags=0;
+    if (alive==0) {
+        flags=65536; clearHazards();
+        if (wave>=waves()-1 && gateReady()!=0 && completed==required && distance(exitX,exitZ)<1296) {
+            flags=131072; recoverDrop();
+        }
+    }
+    if (hurt>0) hurt=hurt+chapter()*2;
+    return flags+256*total+hurt;
+}

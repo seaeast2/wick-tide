@@ -1,0 +1,35 @@
+// @node3d Watch
+import oath;
+
+class Watch {
+    int hp;       // @field int 2
+    int dialogue; // @field enum=Amber,Azure 0
+    int awake;    // @field bool 1
+    int lift;     // @field fixed 1.25
+    int door;     // @field gate 0
+    int elapsed;
+    Watch() { elapsed = 0; }
+    void ready() {
+        actor_io(1, hp, dialogue);
+        actor_io(5, 1, 0);
+    }
+    void fixed() {
+        if (elapsed > 0) elapsed = elapsed - 1;
+    }
+    void contact(int event) {
+        if (awake == 0 || hp <= 0) return;
+        if (event == 1) actor_io(7, dialogue, 12);
+        if (event != 2 || elapsed > 0) return;
+        elapsed = cooldown();
+        hp = hp - 1;
+        actor_io(1, hp, dialogue);
+        actor_io(3, lift, dialogue);
+        actor_io(6, 0, 6);
+        actor_io(7, dialogue, 10);
+        if (hp == 0) {
+            actor_io(2, door, dialogue);
+            actor_io(5, 0, 0);
+        }
+    }
+    void exit_tree() { actor_io(4, hp, 0); }
+};

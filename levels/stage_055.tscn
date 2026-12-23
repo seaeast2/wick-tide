@@ -1,0 +1,41 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://addons/studio_iso/level.gd" id="1"]
+[ext_resource type="Script" path="res://addons/studio_iso/marker.gd" id="2"]
+
+[node name="Stage055" type="Node3D"]
+script = ExtResource("1")
+stage_id = 55
+stage_title = "Flooded Hall 55"
+use_quay = true
+
+[node name="Player" type="Node3D" parent="."]
+position = Vector3(0, 0, 4.375)
+script = ExtResource("2")
+kind = 0
+
+[node name="Boss" type="Node3D" parent="."]
+position = Vector3(0, 0, -5.3125)
+script = ExtResource("2")
+kind = 4
+
+[node name="Exit" type="Node3D" parent="."]
+position = Vector3(0, 0, -9)
+script = ExtResource("2")
+kind = 7
+automatic_position = true
+
+[node name="Landmark" type="Node3D" parent="."]
+position = Vector3(7.0625, 0, -5.125)
+script = ExtResource("2")
+kind = 8
+model = 61
+height = 72
+rotation = Vector3(0, -0.7853981634, 0)
+
+[node name="Mosaic" type="Node3D" parent="."]
+position = Vector3(0.0, 0, 0.0)
+script = ExtResource("2")
+kind = 1
+area = Vector2(2, 10)
+surface = 0

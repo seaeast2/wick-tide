@@ -1,0 +1,279 @@
+int rgb(int r,int g,int b) { return (r>>3)*2048+(g>>2)*32+(b>>3); }
+void paper() {
+    if (canvasOp(4,3,0,0,0,0)!=0) return;
+    for (int i=0; i<240; i++) {
+        int b=120-magnitude(120-i);
+        box(0,i,320,1,rgb(8,19+b/6,33+b/5));
+    }
+    for (int n=0; n<35; n++) {
+        int x=n*16-240;
+        line(x,0,x+240,239,4325); line(x+240,0,x,239,4325);
+    }
+    box(0,0,320,28,ink); box(0,27,320,1,38060);
+    box(0,215,320,25,ink); box(0,215,320,1,38060);
+    canvasOp(5,3,0,0,0,0);
+}
+void horizon(bool dawn) {
+    int key=1; int light=6;
+    if (dawn) { key=2; light=13; }
+    if (canvasOp(4,key,0,0,0,0)==0) {
+        for (int y=0; y<240; y++) {
+            int t=y; if (y>=134) t=238-y;
+            int r=14+t*light/10; int g=16+t*7/10;
+            if (y>=134) { r=r/3; g=g*2/3; }
+            box(0,y,320,1,rgb(r,g,39+t*6/10));
+        }
+        for (int i=0; i<108; i++) {
+            int v=noiseValue(831+i)&2147483647;
+            int px=v%320; int py=(v>>12)%126;
+            if (py>=56 || px<=48 || px>=272) box(px,py,1,1,shade(i%7==0));
+        }
+        if (dawn) { oval(224,94,39,39,gold); oval(224,94,34,34,white); }
+        else { oval(224,94,39,39,rgb(143,207,215)); oval(224,94,34,34,rgb(213,249,227)); }
+        for (int j=0; j<320; j++) {
+            int n=magnitude(j-224); int h=magnitude((j+11)%40-20)/2;
+            if (n>=36) h=h+n/5;
+            box(j,134-h,1,h,10572);
+        }
+        for (int a=0; a<46; a++) box(274+a/16,133-a,15-a/8,1,4294);
+        box(273,89,17,3,12556); box(277,82,9,7,gold); box(279,82,5,7,white);
+        for (int b=0; b<7; b++) box(273+b,81-b,17-b*2,1,4294);
+        line(274,87,251,87,33971); line(286,87,306,87,33971);
+        canvasOp(5,key,0,0,0,0);
+    }
+    for (int k=0; k<170; k++) {
+        int x=(k*79+age/4)%320; int color=12879;
+        if (magnitude(x-218)<k%31) { color=teal; if (dawn) color=gold; }
+        box(x,136+k*47%97,3+k%11,1,color);
+    }
+    for (int m=0; m<17; m++) oval(m*12,161+magnitude(m-6)*2,20,11+m%6,ink);
+    if (screen==3) return;
+    models();
+    modelOp(10,46,0,244,106,2); modelOp(12,46,102,244,34,2);
+    oval(46,49,4,7,gold); oval(46,49,2,4,white);
+    modelOp(body(role),104,0,269,84,3);
+    modelOp(meshList[itemRow(weapon())],123,15,279,55,4);
+    if (dawn && cursor==0) modelOp(6,163,0,263,85,13);
+    for (int q=0; q<5; q++) box(45+axis(age/4+q*3)/3,50-(age+q*13)%53/2,2,2,shade(q%2!=0));
+}
+void titleChoice(int y,int index,string label) {
+    if (cursor==index) {
+        box(102,y-1,116,13,rgb(28,53,69));
+        int shift=axis(age/3)/7;
+        for (int n=0; n<4; n++) {
+            box(95+n+shift,y+2+n,1,7-n*2,gold);
+            box(224-n-shift,y+2+n,1,7-n*2,gold);
+        }
+    }
+    center(y+1,1,0,label);
+    center(y,1,shade(cursor==index),label);
+}
+void title() {
+    if (canvasOp(6,0,0,0,0,0)==0) {
+        horizon(false);
+        center(13,3,ink,"WICK TIDE"); center(11,3,gold,"WICK TIDE");
+    } else {
+        // Sparks rising from the keeper's lantern.
+        for (int i=0; i<6; i++) {
+            int t=(age+i*11)%39;
+            int x=112+t/3+axis(t/3+i*5)/4;
+            box(x,117-t,1,1,shade(t>10));
+        }
+    }
+    if (configuration(5,0,0)!=0) {
+        center(66,1,ink,"WICK TIDE"); center(65,1,white,"WICK TIDE");
+    } else {
+        center(66,1,ink,"THE  LAST  KEEPER");
+        center(65,1,white,"THE  LAST  KEEPER");
+    }
+    box(90,173,140,49,ink);
+    box(96,173,128,1,gold); box(96,221,128,1,gold);
+    titleChoice(176,0,"NEW VOYAGE"); titleChoice(191,1,"CONTINUE"); titleChoice(206,2,"QUIT");
+    box(60,226,200,14,ink);
+    center(227,1,white,"MOVE   A SELECT   X LANGUAGE");
+    box(0,0,47,13,ink); box(255,0,65,13,ink); text(259,1,1,white,"Y TEST");
+    if (projectSetting(1)!=0) { text(4,1,1,teal,"R  CPU"); text(298,1,1,teal,"ES"); }
+    else {
+        text(298,1,1,gold,"CPU");
+        if (projectSetting(2)!=0) text(4,1,1,red,"ES FAIL");
+        else text(4,1,1,teal,"L  ES");
+    }
+    if (missing!=0) { box(123,155,74,14,ink); center(156,1,red,"NO SAVE"); }
+}
+void chooseRole() {
+    paper(); center(8,1,gold,"CHOOSE YOUR KEEPER");
+    panel(12,44,116,152); panel(138,44,170,152);
+    for (int i=0; i<3; i++) box(47+i*16,55,11,3,shade(i==cursor));
+    oval(70,174,46,10,6600); oval(70,174,35,6,4164);
+    text(149,54,2,gold,roleName[cursor]);
+    text(149,85,1,teal,classBio[cursor*5]);
+    text(149,100,1,white,classBio[cursor*5+1]); text(149,113,1,white,classBio[cursor*5+2]);
+    text(149,137,1,teal,classBio[cursor*5+3]); text(149,152,1,white,classBio[cursor*5+4]);
+    text(149,166,1,gold,"Full bar boosts skill.");
+    center(222,1,white,"<  >   SWITCH      A  SET SAIL     B  BACK");
+    models();
+    int turn=(age*2+16)&255; int id=13;
+    if (cursor==1) id=15;
+    if (cursor==2) id=45;
+    poseOp(cursor,0,age,0,0,-1);
+    previewModel(body(cursor),70,0,277,111,turn);
+    previewModel(id,70+previewAxis(turn+64,39),13,299+previewAxis(turn+128,39),87,turn+48);
+}
+string[] values = new string[] {"AUTO","FULL","LIGHT","","FULL","REDUCED","","","OFF","LOW","MID","HIGH","OFF","LOW","MID","HIGH","HIDE","SHOW","","","EN","KR","",""};
+void settings() {
+    paper(); center(8,1,gold,"SETTINGS"); panel(25,43,270,124);
+    for (int i=0; i<6; i++) {
+        int y=52+19*i;
+        if (i==cursor) box(35,y-4,250,18,8652);
+        text(48,y,1,shade(i==cursor),optionName[i]);
+        text(211,y,1,shade(i==cursor),values[i*4+configuration(i,0,0)]);
+        if (i==cursor) { text(193,y,1,gold,"<"); text(266,y,1,gold,">"); }
+    }
+    center(185,1,teal,optionHelp[cursor]);
+    center(222,1,white,"LEFT / RIGHT   CHANGE       B   BACK");
+}
+void inventory() {
+    paper(); text(8,3,2,gold,"KIT");
+    int row=itemRow(cursor); int turn=4+age/5;
+    int e=chapter();
+    if (e>0) {
+        int tint=elementColor[e];
+        text(58,7,1,tint,elementName[e]);
+        if (resists(e)) text(95,7,1,teal,"WARD ON");
+        else text(95,7,1,red,"NO WARD");
+    }
+    text(174,8,1,teal,"LV "+(xp/40+1)+"    XP "+xp);
+    for (int i=0; i<12; i++) {
+        int x=12+i%3*47; int y=40+i/3*41;
+        if (worn[groupOf(i)]==i) box(x-2,y-2,45,40,teal);
+        if (i==cursor) box(x-2,y-2,45,40,gold);
+        box(x,y,41,36,ink);
+        if (e>0 && (i==resistItem[e] || (i<6 && rank[i]>e))) {
+            box(x+32,y+3,6,6,elementColor[e]); box(x+34,y+5,2,2,white);
+        }
+        if (rank[i]==0) {
+            box(x+15,y+16,11,9,19085); box(x+17,y+11,7,8,19085);
+            box(x+19,y+13,3,3,ink); box(x+20,y+19,1,3,ink);
+        }
+        if (worn[groupOf(i)]==i) text(x+2,y+2,1,teal,"E");
+        for (int n=0; n<rank[i]; n++) box(x+9+n*5,y+31,3,2,gold);
+    }
+    panel(160,40,147,157);
+    text(168,48,1,gold,itemNameList[row]);
+    if (rank[cursor]>0) oval(232,108,36,6,6374);
+    if (worn[groupOf(cursor)]==cursor) text(168,182,1,gold,"EQUIPPED");
+    text(168,122,1,teal,actionList[row]); text(168,137,1,white,effectList[row]);
+    if (rank[cursor]==0) text(168,158,1,red,"LOCKED");
+    else if (cursor<6) {
+        int base=11+blade*2+xp/50;
+        int damage=weaponDamage(cursor,base);
+        text(168,154,1,white,ds_host("ATK")+" "+damage+" ("+(damage-weaponDamage(weapon(),base))+")");
+        int reach=reachList[row]; int wornRange=reachList[itemRow(weapon())];
+        text(168,169,1,teal,ds_host("RNG")+" "+reach+"   "+(speedList[row]*50)+"ms");
+        if (cursor!=weapon()) {
+            // One scale for every weapon. The white notch marks equipped reach.
+            int tint=teal; if (reach<wornRange) tint=gold;
+            box(168,186,128,4,12616);
+            box(168,186,reach*128/136,4,tint);
+            box(167+wornRange*128/136,184,2,8,white);
+        }
+    } else text(168,157,1,teal,"+"+passive(cursor));
+    if (inventoryNotice==0 && cursor<6 && rank[cursor]>0) {
+        if (rank[cursor]==5) center(201,1,gold,"MAX RANK");
+        else if (e>0) center(201,1,elementColor[e],ds_host("AUTO FUSE")+"  "+weaponUnits(cursor)+"/"+(1<<rank[cursor])+"    "+ds_host(elementName[e])+" "+ds_host("RANK")+" "+(e+1)+"+");
+        else center(201,1,teal,ds_host("AUTO FUSE")+"  "+weaponUnits(cursor)+"/"+(1<<rank[cursor]));
+    }
+    if (inventoryNotice>0) center(201,1,teal,"EQUIPPED");
+    if (inventoryNotice<0) center(201,1,red,"LOCKED");
+    if (e>0) center(222,1,white,"A EQUIP    X WARD    B BACK");
+    else center(222,1,white,"A  EQUIP     B  BACK");
+    models();
+    for (int j=0; j<12; j++) {
+        int angle=4;
+        if (j>=6) angle=1;
+        if (rank[j]>0) modelOp(meshList[itemRow(j)],32+j%3*47,0,(68+j/3*41)*8/5,27,angle);
+    }
+    if (rank[cursor]>0) modelOp(meshList[row],232,0,172,56,turn);
+}
+void chart() {
+    paper();
+    if (page==0) {
+        center(8,1,gold,"SEA CHART"); center(39,1,teal,place[chapter()]);
+        int count=0;
+        for (int i=1; i<15; i++) {
+            line(48+siteAtX(i-1)/10,54+siteAtZ(i-1)/11,48+siteAtX(i)/10,54+siteAtZ(i)/11,shade(i<=room%15));
+        }
+        for (int i=0; i<15; i++) {
+            int x=48+siteAtX(i)/10; int z=54+siteAtZ(i)/11;
+            if (i==room%15) box(x-18,z-15,36,30,gold);
+            box(x-16,z-13,32,26,ink);
+            text(x-7,z-7,1,shade(i<=room%15),""+(chapter()*15+i+1));
+            if ((caches&(1<<siteCell(i)))!=0) { box(x-3,z+7,6,3,teal); count++; }
+        }
+        center(198,1,gold,ds_host("CHESTS")+" "+count+" / 15");
+    } else if (page==1) {
+        center(8,1,gold,"<   SHIP LOG   >"); center(42,1,teal,place[leaf]);
+        for (int j=0; j<5; j++) {
+            int k=leaf*5+j;
+            if (k<room/3 && k<24) center(75+j*23,1,white,logbook[k]);
+            else center(75+j*23,1,teal,"-");
+        }
+    } else {
+        center(8,1,gold,"<   BOSS GUIDE   >"); center(50,2,gold,moveNames[leaf]);
+        center(143,1,white,tactics[leaf*2]); center(165,1,teal,tactics[leaf*2+1]);
+    }
+    center(222,1,white,"< > PAGE    UP DOWN    B BACK");
+    models();
+    if (page==2) {
+        int mesh=5+leaf%5;
+        if (leaf>=8) mesh=64+leaf-8;
+        modelOp(mesh,160,0,209,52,age/6);
+    }
+}
+string[] gifts = new string[] {"SEA STEEL","CORAL MAIL","ECHO BELL"};
+string[] giftHint = new string[] {"ATTACK POWER +2","MAX LIFE +16","SKILL POWER, SPEED AND RANGE UP"};
+void menu() {
+    beginView(0,0,age,0,0,0);
+    if (screen==12) chooseRole();
+    else if (screen==13) settings();
+    else if (screen==9) inventory();
+    else if (screen==10) chart();
+    else {
+        if (screen==0) title();
+        else horizon(screen==7 || screen==8);
+        if (screen==1) {
+            panel(17,26,286,186);
+            center(34,1,teal,"CHAPTER  "+(chapter()+1)+" / 5"); center(50,2,gold,place[chapter()]);
+            for (int i=0; i<6; i++) center(83+i*14,1,white,story[chapter()*6+i]);
+            if (chapter()==0) center(174,1,teal,"HOLD A TO ATTACK / FOLLOW GOLD");
+            else center(174,1,elementColor[chapter()],ds_host(elementName[chapter()])+"  "+ds_host("L KIT > X WARD OR DIE"));
+            center(193,1,gold,"[ A ]   ENTER");
+        }
+        if (screen==3) {
+            panel(12,25,296,190); center(31,1,gold,"CAPTAIN'S LOG"); center(49,1,white,logbook[room/3]);
+            center(116,1,teal,"CHOOSE ONE RELIC");
+            for (int j=0; j<3; j++) option(134+j*15,j,gifts[j]);
+            center(190,1,gold,giftHint[cursor]); models(); modelOp(11,160,0,165,38,2);
+        }
+        if (screen==11) {
+            panel(32,62,256,119); center(73,1,gold,"START A NEW VOYAGE?");
+            center(93,1,white,"Replaces the last checkpoint."); option(121,0,"CANCEL"); option(143,1,"NEW VOYAGE");
+        }
+        if (screen==6) {
+            panel(18,63,284,124); center(76,2,gold,"ONE LAST TOLL");
+            center(108,1,white,"Who will follow the beacon home?");
+            option(135,0,"CALL MOTHER"); option(157,1,"FREE THE SHADOWS");
+        }
+        if (screen==7) {
+            panel(10,130,300,101);
+            for (int k=0; k<5; k++) center(138+k*13,1,white,finalLines[cursor*5+k]);
+            center(210,1,gold,"THE END   /   A");
+        }
+        if (screen==8) {
+            panel(36,56,248,127); center(67,2,gold,"WICK TIDE");
+            center(102,1,white,"DUMLET STUDIO  /  CAANOO"); center(119,1,teal,"3D ART   SYNTY STUDIOS");
+            center(136,1,white,"THANK YOU FOR PLAYING"); center(159,1,gold,"A   TITLE");
+        }
+    }
+    endView();
+}

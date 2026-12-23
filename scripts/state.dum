@@ -1,0 +1,127 @@
+int room = 0;
+int wave = 0;
+int hp = 100;
+int xp = 0;
+int blade = 0;
+int coat = 0;
+int bell = 0;
+int flasks = 0;
+int dash = 0;
+int sprint = 0;
+int pulse = 0;
+int strike = 0;
+int guard = 0;
+int screen = 0;
+int cursor = 0;
+int previous = 0;
+int role;
+int charge;
+int boost;
+int skillX;
+int skillZ;
+int skillRadius;
+int dashFrames;
+int foundItem;
+int foundTimer;
+int inventoryNotice;
+int dropX;
+int dropZ;
+int dropAge;
+int dropItem;
+int heroX;
+int heroZ;
+int heading;
+int walk;
+int ring;
+int hit;
+int beam;
+int tx;
+int tz;
+int pickup;
+int lastDamage;
+int damageAge;
+int damageX;
+int damageZ;
+int tick;
+int age;
+int lastMode = -1;
+int missing;
+int saveError;
+int caches;
+int sceneID;
+int warp;
+int siteX;
+int siteZ;
+int exitX;
+int exitZ;
+int camX;
+int camZ;
+int goalX;
+int goalZ;
+int completed;
+int required;
+int holdTicks;
+int cacheFlash;
+int seed;
+int triggered;
+int opened;
+int guards;
+int sealAction;
+int restored;
+int page;
+int leaf;
+int elapsed;
+int deaths;
+int ending;
+int bossCount;
+int seenAttacks;
+int[] mx = new int[8];
+int[] mz = new int[8];
+int[] life = new int[8];
+int[] full = new int[8];
+int[] kind = new int[8];
+int[] delay = new int[8];
+int[] angle = new int[8];
+int[] flash = new int[8];
+int[] rush = new int[8];
+int[] chill = new int[8];
+int[] arcX = new int[8];
+int[] arcZ = new int[8];
+int arcs;
+int[] mineX = new int[16];
+int[] mineZ = new int[16];
+int[] timer = new int[16];
+int[] gemX = new int[32];
+int[] gemZ = new int[32];
+int[] ttl = new int[32];
+int chapter() { return room / 15; }
+int tier() {
+    if (room % 15 == 14) return 2;
+    if (room % 3 == 2) return 1;
+    return 0;
+}
+int sq(int x) { return x*x; }
+int magnitude(int x) { if (x < 0) return -x; return x; }
+int distance(int x,int z) { return sq(x-heroX) + sq(z-heroZ); }
+int roll(int n) {
+    seed = seed * 1664525 + 1013904223;
+    return ((seed >> 8) & 16777215) % n;
+}
+int stageID() { if (sceneID > 0) return sceneID; return room+1; }
+int marker(int i,int field) { return markerValue(0,i,field); }
+int markerCount() { return markerValue(0,-1,0); }
+int firstMarker(int tag) {
+    for (int i=0; i<markerCount(); i++) if (marker(i,0)==tag) return i;
+    return -1;
+}
+int waves() {
+    if (room % 3 != 0) return 4;
+    int id = stageID();
+    int size = markerValue(id,-1,0);
+    for (int i=0; i<size; i++) {
+        if (markerValue(id,i,0)==3 && markerValue(id,i,4)==3) return 4;
+    }
+    return 3;
+}
+bool boss() { return wave + 1 == waves(); }
+int projectile() { if (role==0) return 0; return 1; }

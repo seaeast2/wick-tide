@@ -1,0 +1,50 @@
+[
+  {
+    "name": "A_MOD_BL_Idle_Standing_Femn",
+    "id": "490bdd37-55dd-583c-837a-e22862f82730",
+    "pack": "ANIMATION_Base_Locomotion_Unity_2021_1_v1_1_2",
+    "sha256": "48ed50fc83e733845d9258d9c83e886074061180bb878a291faff737f1f92085"
+  },
+  {
+    "name": "A_MOD_BL_Idle_Standing_Masc",
+    "id": "ba942e3f-152e-5336-94f5-d04bd359f122",
+    "pack": "ANIMATION_Base_Locomotion_Unity_2021_1_v1_1_2",
+    "sha256": "6403cee6c0b74a81096125b2f7268bc14af74bbd38bb4456a8771b3d63f060ed"
+  },
+  {
+    "name": "A_MOD_BL_Run_F_Femn",
+    "id": "1a0d9a16-d527-580b-a77c-7f9c5f8b61f4",
+    "pack": "ANIMATION_Base_Locomotion_Unity_2021_1_v1_1_2",
+    "sha256": "97627e3e1b231288a8d1399125be6b914b4ec08052bde999e240518195af0a4b"
+  },
+  {
+    "name": "A_MOD_BL_Run_F_Masc",
+    "id": "11d3bcc8-7ebb-5873-96c8-bcceaefd0b5e",
+    "pack": "ANIMATION_Base_Locomotion_Unity_2021_1_v1_1_2",
+    "sha256": "bc940563b5d6f2baf61dc53604967d9a2529d7cd047801ea37d27b366110758f"
+  },
+  {
+    "name": "A_MOD_BL_Sprint_F_Femn",
+    "id": "d6c14ed1-6eab-57c6-a7ce-6d5c513d5cb7",
+    "pack": "ANIMATION_Base_Locomotion_Unity_2021_1_v1_1_2",
+    "sha256": "f1a0ef378117637852dbce42b35e27650f5d72c9332ed30aa295eaceab02ec84"
+  },
+  {
+    "name": "A_MOD_BL_Sprint_F_Masc",
+    "id": "887ceb81-6d6e-528a-b290-c7a2057ab3cf",
+    "pack": "ANIMATION_Base_Locomotion_Unity_2021_1_v1_1_2",
+    "sha256": "3585800f05ee1ee6a103477099c00a3a805a89d747ad6e592325db05e2eeffd9"
+  },
+  {
+    "name": "Animations_Melee",
+    "id": "a47fdd23-abd5-5f02-822b-824c3707a7df",
+    "pack": "Simple_Fantasy_Unity_2020_3_v1_13",
+    "sha256": "aabf404c8d637b5631547e8d88e1fcd5462beaaef2f3b00a91fd2a15fddbf239"
+  },
+  {
+    "name": "Animations_Static",
+    "id": "94da813a-6e27-51c6-8cd3-5f72cbd9261b",
+    "pack": "Simple_Fantasy_Unity_2020_3_v1_13",
+    "sha256": "1b0ec3e3b1f13a96b27b36ccade29de4d14d180fc3083ad482f051950bc2bd7b"
+  }
+]

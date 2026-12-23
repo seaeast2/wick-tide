@@ -1,0 +1,97 @@
+// Y compares rendering at the same poses. A second run includes input and simulation.
+int[] timings = new int[7];
+string[] labels = new string[] {"STREAM ES","RESIDENT ES","RESIDENT LOW","CPU DRAW","RESIDENT STILL","INDEXED FLAT","MERGED FLAT"};
+int testLabel=-1;
+void testRoom() {
+    screen=2; room=7; wave=1; hp=109; charge=80; walk=1; tick=0;
+    locate(); heroX=siteX; heroZ=siteZ; camX=heroX; camZ=heroZ-16;
+    putBody(-1,heroX,heroZ,firstMarker(0),1);
+    makeGroup(7,1000);
+}
+void comparePose(int i,int variant) {
+    tick=i+2; heading=(i+4)&15;
+    heroX=siteX; heroZ=siteZ;
+    if (variant!=4) { heroX=heroX+axis(i)*5; heroZ=heroZ+axis(heading)*5; }
+    camX=heroX; camZ=heroZ-16;
+    battle();
+}
+void results() {
+    beginView(0,0,0,0,0,0);
+    box(0,0,320,240,ink); center(6,1,gold,"WICK TIDE  /  MEAN MS PER FRAME");
+    for (int j=0; j<7; j++) {
+        text(28,24+j*15,1,white,labels[j]);
+        text(218,24+j*15,1,teal,""+timings[j]+" MS");
+    }
+    center(132,1,white,"CPU EXCLUDES DISPLAY");
+    center(151,1,gold,"120 TICKS   INPUT + VM + DRAW");
+    center(165,1,teal,"P95 "+sampleFrame(10,95)+" MS   P99 "+sampleFrame(10,99)+" MS");
+    center(179,1,teal,"OVER 50 "+sampleFrame(11,0)+"   PEAK "+sampleFrame(7,0)+" KIB");
+    center(202,1,white,"LEFT / RIGHT   COMPARE STILL FRAMES");
+    center(218,1,gold,"A / B   RETURN");
+    endView();
+}
+void compareLayers() {
+    testRoom();
+    for (int variant=0; variant<7; variant++) {
+        sampleFrame(0,variant);
+        for (int i=-2; i<12; i++) {
+            if (i==0) sampleFrame(1,0);
+            comparePose(i,variant);
+            if (i>=0) sampleFrame(2,0);
+        }
+        timings[variant]=sampleFrame(3,0);
+    }
+    // Keep the benchmark independent of the buttons held during the test.
+    // Sample hardware every tick and use a repeatable moving input in combat.
+    guard=500; hp=maximum();
+    for (int j=0; j<120; j++) {
+        int start=sampleFrame(8,0);
+        sampleFrame(12,0);
+        int key=17;
+        if ((j/15)%2==0) key=18;
+        fight(key,0);
+        battle();
+        sampleFrame(9,sampleFrame(8,0)-start);
+    }
+    sampleFrame(15,0);
+    if (sampleFrame(13,0)!=0) return;
+    resetRoom(0); testRoom(); guard=0; strike=0; previous=0;
+    int view=0; int last=0; int keyState=0;
+    results();
+    sampleFrame(16,220);
+    while (keyState>=0) {
+        keyState=sampleFrame(12,0);
+        if (keyState<0 || (keyState&48)!=0) return;
+        int dir=keyState&3;
+        if (last==0 && (dir==1 || dir==2)) {
+            if (dir==1) view=(view+3)%4; else view=(view+1)%4;
+            if (view==0) results();
+            else {
+                testLabel=view;
+                if (view>1) testLabel=view+3;
+                sampleFrame(0,testLabel);
+                comparePose(11,testLabel);
+            }
+        }
+        last=dir;
+        sampleFrame(16,30);
+    }
+}
+void cullingCheck() {
+    screen=2; hp=100; flasks=2;
+    for (int i=0; i<75; i++) {
+        room=i; locate();
+        int wall=siteX+171*wallSide(siteX>>9,siteZ>>9);
+        for (int n=0; n<5; n++) {
+            heroX=siteX; heroZ=siteZ+70;
+            if (n==1) { heroX=wall; heroZ=siteZ-51; }
+            if (n==2) { heroX=siteX+97; heroZ=siteZ+142; }
+            if (n==3) { heroX=wall-38; heroZ=siteZ-112; }
+            if (n==4) { heroX=siteX-211; heroZ=siteZ-19; }
+            camX=heroX; camZ=heroZ-16;
+            sampleFrame(4,1); battle(); sampleFrame(5,0);
+            sampleFrame(4,0); battle(); sampleFrame(5,0);
+        }
+    }
+    sampleFrame(6,375);
+}

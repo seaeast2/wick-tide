@@ -1,0 +1,43 @@
+int previewRole() {
+    int id=previewScene();
+    for (int i=0; i<markerValue(id,-1,0); i++) if (markerValue(id,i,0)==0) return markerValue(id,i,3);
+    return 0;
+}
+void preference(int id,int delta) { configuration(id,delta,1); }
+void applySettings() { configuration(0,0,2); }
+void turnPage(int pressed) {
+    if ((pressed&1)!=0) page=(page+2)%3;
+    if ((pressed&2)!=0) page=(page+1)%3;
+    if ((pressed&3)!=0) { leaf=0; if (page==1) leaf=chapter(); }
+    int count=11; if (page==1) count=chapter()+1;
+    if ((pressed&4)!=0) leaf=(leaf+count-1)%count;
+    if ((pressed&8)!=0) leaf=(leaf+1)%count;
+}
+int frame() {
+    if (lastMode==screen) age++; else age=0;
+    if (screen!=10) { page=0; leaf=0; }
+    if (screen!=9) inventoryNotice=0;
+    else if (inventoryNotice<0) inventoryNotice++;
+    else if (inventoryNotice>0) inventoryNotice--;
+    if (age==0 && screen==4) deaths++;
+    if (screen==7) ending=cursor+1;
+    lastMode=screen; elapsed++;
+    if (replaying()!=0) {
+        probe(screen,age,room,tick,heroX,heroZ);
+        probe(hp,xp,wave,role,charge,weapon());
+        probe(mx[0],mz[0],life[0],seed,seenAttacks,bossCount);
+    }
+    if (wantsFrame(screen)!=0) {
+        if (screen==2 || screen==4 || screen==5) battle();
+        else menu();
+    }
+    int keys=inputFrame();
+    if (screen==0 && keys>=0) {
+        int request=0;
+        if ((keys&512)!=0) request=1;
+        if ((keys&2048)!=0) request=2;
+        if ((keys&128)!=0) request=3;
+        if (requestRenderer(request)!=0) return -1;
+    }
+    return keys;
+}

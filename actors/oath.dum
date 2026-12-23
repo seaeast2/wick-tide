@@ -1,0 +1,1 @@
+int cooldown() { return 3; }

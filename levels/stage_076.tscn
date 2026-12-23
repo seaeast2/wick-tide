@@ -1,0 +1,86 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://addons/studio_iso/level.gd" id="1"]
+[ext_resource type="Script" path="res://addons/studio_iso/marker.gd" id="2"]
+
+[node name="Stage076" type="Node3D"]
+script = ExtResource("1")
+stage_id = 76
+stage_title = "Lantern Pier"
+sky = 1
+use_quay = false
+
+[node name="Player" type="Node3D" parent="."]
+position = Vector3(0, 0, 4.375)
+script = ExtResource("2")
+kind = 0
+
+[node name="Boss" type="Node3D" parent="."]
+position = Vector3(0, 0, -5.3125)
+script = ExtResource("2")
+kind = 4
+boss = 1
+pattern = 3
+hp = 258
+
+[node name="Exit" type="Node3D" parent="."]
+position = Vector3(0, 0, -9)
+script = ExtResource("2")
+kind = 7
+automatic_position = false
+
+[node name="Boardwalk" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+script = ExtResource("2")
+kind = 1
+area = Vector2(9, 19)
+surface = 3
+
+[node name="TidePool" type="Node3D" parent="."]
+position = Vector3(-6, 0, 0)
+script = ExtResource("2")
+kind = 1
+area = Vector2(3, 10)
+surface = 2
+
+[node name="Sluice" type="Node3D" parent="."]
+position = Vector3(0, 0, -3)
+script = ExtResource("2")
+kind = 2
+area = Vector2(5, 1)
+gate = 1
+
+[node name="Open" type="Node3D" parent="."]
+position = Vector3(0, 0, 2)
+script = ExtResource("2")
+kind = 6
+area = Vector2(7, 2)
+value = 1
+
+[node name="Reward" type="Node3D" parent="."]
+position = Vector3(3, 0, 3)
+script = ExtResource("2")
+kind = 6
+effect = 1
+value = 4
+
+[node name="Crew" type="Node3D" parent="."]
+position = Vector3(0, 0, -1)
+script = ExtResource("2")
+kind = 3
+count = 3
+hp = 48
+
+[node name="Keeper" type="Node3D" parent="."]
+position = Vector3(-2, 0, 4)
+script = ExtResource("2")
+kind = 5
+model = 67
+message = "Step on green to open the gate"
+
+[node name="Lantern" type="Node3D" parent="."]
+position = Vector3(4, 0, -5)
+script = ExtResource("2")
+kind = 8
+model = 10
+height = 55

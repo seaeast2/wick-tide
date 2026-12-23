@@ -1,0 +1,47 @@
+"""Order is the stable model index in the game and Godot's mN.res."""
+models = [
+    (17,'SM_Env_Rune_Pillar_01',30),
+    (17,'SM_Prop_Chest_01',30),
+    (17,'SM_Prop_Torch_Ornate_01',30),
+    (17,'SM_Wep_GreatSword_01',30),
+    (17,'SM_Wep_Axe_Rune_01',30),
+    (17,'SM_Wep_Staff_Gem_01',32),
+    (17,'SM_Wep_Hammer_Large_Metal_01',28),
+    (17,'SM_Wep_Spear_01',32),
+    (17,'SM_Wep_Crystal_DoubleSword_01',34),
+    (17,'SM_Wep_Shield_Ornate_02',22),
+    (17,'SM_Wep_Shield_Skull_01',18),
+    (17,'SM_Wep_Shield_Round_01',20),
+    (17,'SM_Prop_Tech_Crystal_01',16),
+    (17,'SM_Item_Book_01',18),
+    (17,'SM_Prop_Barrel_01',13),
+    (17,'SM_Prop_Cauldron_01',13),
+    (17,'SM_Prop_Bonfire_01',12),
+    (34,'SM_Prop_Pirate_Boat_01',20),
+    (34,'SM_Env_Generic_Tree_01',18),
+    (34,'SM_Env_Dungeon_Mushroom_01',14),
+    (34,'SM_Env_Dungeon_Crystal_02',16),
+    (34,'SM_Env_Dungeon_Skull_01',16),
+    (34,'SM_Env_Generic_Dead_Tree_01',18),
+    (34,'SM_Bld_Dungeon_Crypt_01',16),
+    (34,'SM_Prop_Samurai_Shrine_02',18),
+    (34,'SM_Bld_Pirate_Tower_01',18),
+    (34,'SM_Env_Samurai_Tree_01',16),
+    (34,'SM_Env_Generic_Tree_03',16),
+    (34,'SM_Prop_Adventure_Well_01',16),
+    (34,'SM_Env_Dungeon_Crystal_01',18),
+    (34,'SM_Env_Dungeon_Rocks_02',18),
+    (34,'SM_Env_Generic_Tree_Birch_01',18),
+    (17,'SM_Env_Rune_Pillar_01',11),
+    (17,'SM_Prop_Chest_01',7),
+    (17,'SM_Prop_Torch_Ornate_01',10),
+    (33,'Prop_Bow_01',28)
+]
+
+# Appended after the character and bow variants. Keep IDs 53..63 stable.
+district_models = [(34, name, 22) for name in (
+    'SM_Prop_Pirate_Boat_02', 'SM_Bld_Pirate_Shack_01', 'SM_Prop_Generic_Bridge_01',
+    'SM_Bld_Adventure_Wall_01', 'SM_Bld_Samurai_Arch_01',
+    'SM_Bld_Knights_Castle_04', 'SM_Background_Volcanic_01',
+    'SM_Bld_Pirates_Fountain_01', 'SM_Bld_Samurai_Temple_01',
+    'SM_Tile_Cube_FloatingIsland_01', 'SM_Bld_Knights_Church_01')]
