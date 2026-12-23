@@ -11,6 +11,16 @@ int spin;
 int leader;
 int cuts;
 int castCount;
+// Four beats per boss, in champion order. The second half changes the follow-up.
+int[] openingMoves=new int[] {
+    0,3,0,7,  2,7,2,3,  4,5,4,0,  6,3,6,1,
+    1,5,3,1,  8,3,8,2,  9,0,9,4,  10,0,10,3
+};
+int[] closingMoves=new int[] {
+    0,0,5,7,  7,2,6,2,  4,0,5,4,  6,1,6,5,
+    1,3,5,0,  8,7,8,5,  9,4,0,9,  10,3,0,10
+};
+int[] recovery=new int[] {35,32,44,33,36,38,39,28};
 int bossKind() {
     if (leader>=0 && marker(leader,3)>=0) return marker(leader,3);
     if (tier()==2) return chapter();
@@ -19,8 +29,7 @@ int bossKind() {
 }
 void resetBoss() {
     cuts=0; castCount=0; phase=0; pattern=0; combo=0; wind=0; spin=0;
-    nextPattern=(room*3+chapter())&7;
-    if (bossKind()>=5) nextPattern=bossKind()+3;
+    nextPattern=openingMoves[bossKind()*4];
     if (leader>=0 && marker(leader,4)>=0) nextPattern=marker(leader,4);
     bossCount++;
 }
@@ -46,6 +55,9 @@ void bladeWave(int x,int z,int dir) {
 void castPattern(int who) {
     int x=mx[who]; int z=mz[who];
     seenAttacks=seenAttacks | (1<<pattern);
+    castUntil=tick+7;
+    // Delayed fields shake on detonation, never during their warning.
+    if (pattern!=2 && pattern!=4 && pattern!=7 && pattern!=8 && (pattern!=3 || phase>0)) bossShock();
     if (pattern==0) { angle[who]=aimDir; rush[who]=10; }
     if (pattern==1) spin=30;
     if (pattern==2) {
@@ -99,9 +111,13 @@ void castPattern(int who) {
     }
 }
 void bossTick(int i) {
+    int style=kind[i]-4;
     if (phase==0 && life[i]*2<=full[i]) {
         phase=1;
-        if (nextPattern<8) nextPattern=(nextPattern+3)&7;
+        if (castCount>0) {
+            castCount=0;
+            nextPattern=closingMoves[style*4];
+        }
         if (delay[i]>16) delay[i]=16;
         playSound(4);
     }
@@ -114,21 +130,28 @@ void bossTick(int i) {
         spin--;
         if (spin%3==0) {
             int a=aimDir+spin/3;
+            if (style==4 && phase>0) a=aimDir-spin/3;
             fire(mx[i],mz[i],a); fire(mx[i],mz[i],a+8);
         }
     }
     if (wind>0) {
         angle[i]=aimDir; wind--;
         if (wind==0) {
-            castPattern(i); delay[i]=37-phase*10-tier()*4;
+            castPattern(i);
+            delay[i]=recovery[style]-phase*6-tier()*3;
+            if (pattern==0) delay[i]=delay[i]+8;
         }
     } else {
         delay[i]=delay[i]-1;
-        if (delay[i]<=0) {
-            pattern=nextPattern; nextPattern=(pattern+1+2*(room%4))&7;
+        if (delay[i]<=0 && spin==0 && cuts==0 && rush[i]==0) {
+            pattern=nextPattern;
             castCount++;
-            if (kind[i]>=9 && castCount%2==0) nextPattern=kind[i]-1;
+            int index=style*4+castCount%4;
+            nextPattern=openingMoves[index];
+            if (phase>0) nextPattern=closingMoves[index];
             aimX=heroX; aimZ=heroZ; aimDir=angle[i]; wind=17-phase*4;
+            if (pattern==0 || pattern==4) wind=wind+5;
+            if (pattern==6) wind=wind+3;
         }
     }
 }

@@ -56,6 +56,7 @@ void locate() {
     syncBodies();
 }
 void clearHazards() {
+    shockUntil=0; castUntil=0; lastBlastMask=0;
     clearShots();
     for (int i=0; i<16; i++) timer[i]=0;
 }
@@ -125,6 +126,9 @@ void makeGroup(int count,int vitality) {
         }
         mx[i]=x; mz[i]=z; life[i]=health; full[i]=health;
         kind[i]=k; delay[i]=25+i*7; angle[i]=0; flash[i]=0; rush[i]=0; chill[i]=0;
+        // Let ranged bosses begin their warning before a melee player closes in.
+        if (k==5 || k==7 || k==8) delay[i]=12;
+        if (k==11) delay[i]=16;
         putBody(i,x,z,source,1);
     }
     syncBodies();

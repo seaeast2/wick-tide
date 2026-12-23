@@ -51,6 +51,37 @@ int treasures() {
     }
     return 0;
 }
+// Return a heading relative to the player, or -1 to hold position.
+int bossStep(int style,int facing,int d,int wait) {
+    int side=4;
+    if ((castCount+room)%2!=0) side=-4;
+    // Keep left turns positive so only the hold command returns -1.
+    facing=facing+16;
+    if (d>14400) return facing;
+    if (style==0) {
+        // A missed charge leaves Keel open to a counterattack.
+        if (pattern==0 && castCount>0 && wait>12) return -1;
+        if (d<2500) return facing+8;
+    }
+    if (style==1) {
+        if (d<2500) return facing+8;
+        if (d<8100) return -1;
+    }
+    if (style==2 && (tick%2==0 || d<900)) return -1;
+    if (style==3 && d<10000) return facing+side;
+    if (style==4 && d<8100) {
+        if (spin>0) return -1;
+        return facing+4;
+    }
+    if (style==5 && d<4900) return facing+8+side/2;
+    if (style==6 && d<900) return -1;
+    if (style==7) {
+        if (cuts>0) return -1;
+        if (d<3600 && wait>8) return facing+side;
+    }
+    if (d<=100) return -1;
+    return facing;
+}
 int enemy(int i) {
     int oldX=mx[i]; int oldZ=mz[i];
     int a=heroX-oldX; int b=heroZ-oldZ; int k=kind[i]; int d=sq(a)+sq(b);
@@ -73,6 +104,14 @@ int enemy(int i) {
     if (rush[i]>0) {
         rush[i]=rush[i]-1;
         if (rush[i]<10) { x=x+axis(angle[i])/2; z=z+axis(angle[i]+4)/2; }
+    } else if (k>=4) {
+        if (wind==0 && (chill[i]==0 || tick%2!=0)) {
+            int headingStep=bossStep(k-4,angle[i],d,delay[i]);
+            if (headingStep>=0) {
+                x=x+axis(headingStep)/8;
+                z=z+axis(headingStep+4)/8;
+            }
+        }
     } else if (wind==0 && d>100 && ((k!=1 && k!=3) || d>7396)) {
         if ((chill[i]==0 || tick%2!=0) && (k==0 || (tick+i)%3!=0)) {
             int m=larger(a,b);
@@ -152,12 +191,17 @@ int world(int keys,int speed) {
         }
         if (hurt==0) { hurt=10; harmKind=2; }
     }
+    int eruptions=0;
+    lastBlastMask=0;
     for (int j=0; j<16; j++) {
         if (timer[j]>0) {
             timer[j]=timer[j]-1;
+            if (timer[j]==4) eruptions++;
+            if (timer[j]==0) lastBlastMask=lastBlastMask | (1<<j);
             if (hurt==0 && timer[j]<5 && distance(mineX[j],mineZ[j])<576) { hurt=16; harmKind=3; }
         }
     }
+    if (eruptions>=4) bossShock();
     total=total+collectGems(alive);
     if (completed<required && distance(goalX,goalZ)<529) {
         holdTicks++;

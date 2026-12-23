@@ -13,3 +13,5 @@ __pycache__/
 *.pyc
 benchmark.flag
 *.log
+/assets/music/*.wav
+/assets/music/*.dat

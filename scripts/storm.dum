@@ -1,0 +1,153 @@
+// All timing comes from combat ticks. Rendering never advances the RNG.
+int shockUntil;
+int lastBlastMask;
+int castUntil;
+int[] bossFlare=new int[] {64840,63914,64512,50879,45855,65067,45855,63925};
+int dangerTint() {
+    if (kind[0]>=4 && kind[0]<12) return bossFlare[kind[0]-4];
+    return red;
+}
+void bossShock() {
+    if (configuration(1,0,0)!=0) return;
+    shockUntil=tick+6;
+    rumble(110);
+}
+void beginBattleView() {
+    int dx=0; int dz=0;
+    int left=shockUntil-tick;
+    if (screen==2 && left>0 && left<=6 && configuration(1,0,0)==0) {
+        dx=axis(left*7)*left/16;
+        dz=axis(left*5+1)*left/19;
+    }
+    beginView(camX+dx,camZ+dz,tick,chapter(),floorColor[chapter()],1);
+}
+// Crossed, rotating chevrons collapse toward the impact point.
+// The outer edge stays at the actual 24-unit damage radius.
+void sigil(int x,int z,int left,int radius) {
+    ripple(x,z,radius,red);
+    if (configuration(1,0,0)!=0) {
+        if (left<=29) ripple(x,z,left*radius/29,gold);
+        return;
+    }
+    int u=projectX(x,0,z); int v=projectY(x,0,z);
+    if (u< -45 || u>365 || v< -48 || v>288) return;
+    int w=magnitude(projectX(x+radius,0,z)-u);
+    int h=magnitude(projectY(x,0,z+radius)-projectY(x,0,z-radius))/2;
+    if (w<2 || h<2 || w>64 || h>64) return;
+    int opacity=62;
+    if (left<=29) opacity=80+(29-left)*4;
+    int tint=dangerTint();
+    canvasOp(9,u-w,v-h,2*w,2*h,red+opacity*65536);
+    int size=radius*(left+6)/36;
+    if (size>radius) size=radius;
+    int rim=gold;
+    if (left<=4) rim=white;
+    for (int i=0; i<4; i++) {
+        int a=tick/3+i*4;
+        int px=x+axis(a)*size/13; int pz=z+axis(a+4)*size/13;
+        pathLine(px,pz,x+axis(a-1)*radius/13,z+axis(a+3)*radius/13,rim);
+        pathLine(px,pz,x+axis(a+1)*radius/13,z+axis(a+5)*radius/13,tint);
+    }
+    aura(u,v,w,h,tint,opacity/2);
+    if (left<=4) {
+        int rise=14+(4-left)*6;
+        aura(u,v-rise/2,w,rise,red,150);
+        aura(u,v-rise/2,7,rise, gold,210);
+        aura(u,v, w,5,white,205);
+        for (int j=-1; j<=1; j++) {
+            int endX=u+j*w/2;
+            int endY=v-rise+j*j*8;
+            aura(endX,endY,4,6,tint,190);
+            line(u+j*3,v,endX,endY,white);
+        }
+    }
+}
+void dangerLane(int x,int z,int ex,int ez,int tint) {
+    pathLine(x,z,ex,ez,tint);
+    if (configuration(1,0,0)!=0) return;
+    int a=projectX(x,0,z); int b=projectY(x,0,z);
+    int dx=projectX(ex,0,ez)-a; int dy=projectY(ex,0,ez)-b;
+    int span=larger(dx,dy);
+    if (span<6 || span>480) return;
+    int nx=dx*6/span; int ny=dy*6/span;
+    for (int i=0; i<2; i++) {
+        int t=2+(tick%8)+i*8;
+        int u=a+dx*t/18; int v=b+dy*t/18;
+        if (u<0 || u>=320 || v<0 || v>=240) continue;
+        aura(u,v,11,7,dangerTint(),130);
+        line(u-nx-ny/2,v-ny+nx/2,u,v,gold);
+        line(u-nx+ny/2,v-ny-nx/2,u,v,gold);
+    }
+}
+void bossLight() {
+    if (life[0]<=0 || kind[0]<4) return;
+    int left=castUntil-tick;
+    if (wind<=0 && left<=0 && spin<=0 && cuts<=0 && rush[0]<=0) return;
+    int u=projectX(mx[0],25,mz[0]); int v=projectY(mx[0],25,mz[0]);
+    if (u< -60 || u>380 || v< -60 || v>300) return;
+    int tint=dangerTint();
+    int radius=14+wind;
+    if (left>0) {
+        radius=14+5*(7-left);
+        aura(u,v,radius,6,tint,30*left);
+        aura(u,v,6,radius,white,18*left);
+    }
+    for (int i=0; i<6; i++) {
+        int a=tick+i*16/6;
+        int x=u+axis(a)*radius/13; int y=v+axis(a+4)*radius/20;
+        aura(x,y,8,8,tint,170);
+        aura(x,y,3,3,gold,225);
+    }
+    if (rush[0]>0) {
+        for (int j=1; j<=4; j++) {
+            int x=mx[0]-axis(angle[0])*j/2; int z=mz[0]-axis(angle[0]+4)*j/2;
+            aura(projectX(x,14,z),projectY(x,14,z),14,12,tint,150-j*26);
+        }
+    }
+}
+void missileLight() {
+    for (int i=0; i<48; i++) {
+        if (shotValue(i,0)<=0) continue;
+        int x=shotValue(i,1); int z=shotValue(i,2);
+        int u=projectX(x,10,z); int v=projectY(x,10,z);
+        if (u< -16 || u>336 || v< -16 || v>256) continue;
+        int tag=shotValue(i,5); int tint=dangerTint();
+        if (tag>0 && tag<5) tint=elementColor[tag];
+        int dx=projectX(x-shotValue(i,3),10,z-shotValue(i,4))-u;
+        int dy=projectY(x-shotValue(i,3),10,z-shotValue(i,4))-v;
+        aura(u+dx,v+dy,5,5,tint,65);
+        aura(u+dx/2,v+dy/2,7,7,tint,115);
+        aura(u,v,10,10,tint,165);
+    }
+}
+// Keep both endpoints anchored, including short secondary arcs.
+void lightning(int a,int b,int c,int d) {
+    int dx=c-a; int dy=d-b;
+    int span=larger(dx,dy);
+    if (span<2 || span>480) return;
+    int count=4+span/12;
+    int u=a; int v=b;
+    for (int i=1; i<=count; i++) {
+        int shift=0;
+        if (i<count) {
+            shift=2+(i*7+beam*3+i*i)%5;
+            if ((i+beam)%2==0) shift=0-shift;
+        }
+        int x=a+dx*i/count-dy*shift/span;
+        int y=b+dy*i/count+dx*shift/span;
+        aura((u+x)/2,(v+y)/2,9,9,18943,beam*22);
+        aura(x,y,5,5,1791,beam*27);
+        if (i%3==2 && i<count && beam>=2) {
+            int fx=x+dx*5/span-dy*shift*2/span;
+            int fy=y+dy*5/span+dx*shift*2/span;
+            line(x,y,fx,fy,1791);
+            line(fx,fy,fx+dx*6/span,fy+dy*6/span,teal);
+            aura(fx,fy,5,5,18943,beam*19);
+        }
+        line(u+1,v+1,x+1,y+1,18943);
+        line(u,v,x,y,65535);
+        u=x; v=y;
+    }
+    aura(c,d,13,13,1791,beam*22);
+    aura(c,d,4,10,white,beam*27);
+}

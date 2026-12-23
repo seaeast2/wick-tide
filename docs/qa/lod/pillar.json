@@ -1,0 +1,100 @@
+{
+  "version": "DLO1.1",
+  "key": "64dca4ef5136a0f1b891d799a4ca2a839b061b200a8f32fdbdda2273820bf23f",
+  "targets": [
+    0.5,
+    0.2
+  ],
+  "sha256": "f2f567358b6825f412addbd26d83688aeac51172a1aa320964e33a981271f187",
+  "models": [
+    {
+      "id": 0,
+      "vertices": 178,
+      "faces": 352,
+      "skinned": false,
+      "bounds": [
+        [
+          -26,
+          26
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -26,
+          26
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          298,
+          32
+        ],
+        [
+          "cluster",
+          245,
+          32
+        ],
+        [
+          "cluster",
+          175,
+          30
+        ],
+        [
+          "cluster",
+          121,
+          30
+        ],
+        [
+          "cluster",
+          70,
+          0
+        ],
+        [
+          "plane",
+          298,
+          96
+        ],
+        [
+          "plane",
+          246,
+          32
+        ],
+        [
+          "plane",
+          176,
+          32
+        ],
+        [
+          "plane",
+          122,
+          30
+        ],
+        [
+          "plane",
+          70,
+          24
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "method": "plane",
+          "faces": 176,
+          "max_pixels": 32
+        },
+        {
+          "tier": 2,
+          "method": "plane",
+          "faces": 70,
+          "max_pixels": 24
+        }
+      ],
+      "locked": 6,
+      "color_edges": 298,
+      "sharp_edges": 104
+    }
+  ]
+}

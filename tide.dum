@@ -54,10 +54,14 @@ void defenseInput(int keys,int pressed) {
         if (parryDelay==0) { parryWindow=4; parryDelay=20; }
     } else if (dash==0) { dash=dashPeriod(); guard=10; sprint=5; dashFrames=6; }
 }
+void hitFeedback() {
+    playSound(2); hit=8;
+    if (configuration(1,0,0)==0) rumble(70);
+}
 void takeHit(int wound) {
     if (wound<=0) return;
     if (fatalColor!=0 && dashFrames==0) {
-        hp=0; playSound(2); hit=8; return;
+        hp=0; hitFeedback(); return;
     }
     if (guard>0) return;
     if (role==1 && harmKind==3 && shieldDelay==0) {
@@ -75,7 +79,7 @@ void takeHit(int wound) {
     if (blocking!=0) wound=(wound+3)/4;
     if (wound<1) wound=1;
     hp=hp-wound;
-    guard=18; playSound(2); hit=8; if (role==0) gain(15);
+    guard=18; hitFeedback(); if (role==0) gain(15);
 }
 void fight(int keys, int pressed) {
     if ((pressed & 256) != 0) { screen = 5; cursor = 0; return; }
@@ -124,7 +128,7 @@ void fight(int keys, int pressed) {
         warp=0; if (sceneID!=0 || (door>=0 && marker(door,5)==0)) warp=1; sceneID=0;
         if (room == 74) { screen = 6; cursor = 0; }
         else if (room % 3 == 2) { screen = 3; cursor = 0; }
-        else advance();
+        else screen=14;
     }
 }
 int main() {
@@ -148,6 +152,9 @@ int main() {
         previous = keys;
         int ok = pressed & 16;
         if (screen == 0 && (pressed & 64) != 0) { preference(5,1); applySettings(); }
+        else if (screen == 14) {
+            if (ok != 0) advance();
+        }
         else if (screen == 2) fight(keys,pressed);
         else if (screen == 9) {
             if ((pressed & 1) != 0) cursor = (cursor + 11) % 12;

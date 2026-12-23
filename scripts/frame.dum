@@ -14,6 +14,12 @@ void turnPage(int pressed) {
     if ((pressed&8)!=0) leaf=(leaf+1)%count;
 }
 int frame() {
+    if (screen!=2 && lastMode==2) {
+        // Let the final hit finish on the defeat screen.
+        if (screen!=4) rumble(0);
+        shockUntil=0;
+    }
+    updateMusic();
     if (lastMode==screen) age++; else age=0;
     if (screen!=10) { page=0; leaf=0; }
     if (screen!=9) inventoryNotice=0;

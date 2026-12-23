@@ -1,5 +1,6 @@
-STUDIO ?= $(HOME)/works/caanoo
+STUDIO ?= $(HOME)/works/dumlet-studio
 GAME := wick
+WICK_LINK_ZIP := dist/link.zip
 run level-run: export STUDIO_ES=1
 include $(STUDIO)/runtime/iso/content.mk
 include $(STUDIO)/runtime/link/game.mk

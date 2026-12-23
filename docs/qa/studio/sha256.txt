@@ -1,0 +1,4 @@
+4db2caf018c4dbedfbde6b666ef1aac26fe0ce970d4fe6a1a888a1136c707f70  build/wick
+36d2aaaa05cc02bbee396fef52f3afaf8986342b7675d5e93e8ec0ce79476b5f  build/wick.gpe
+e4e4ea621864ebb10773d4257b0a4c99793b058e785fc163c24108753443b2f5  build/game.vm
+88d28dfbff5915c65c2bf7f2fbf8e2351f800e140348d2ee31dfe7efbf9764cb  dist/wick-tide.zip

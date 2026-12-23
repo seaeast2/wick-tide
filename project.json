@@ -3,8 +3,13 @@
   "id": "wick",
   "caanoo_gles": true,
   "title": "Wick Tide",
+  "panel_sheets": [
+    "assets/story-quay.png",
+    "assets/story-sky.png"
+  ],
   "backdrop": "assets/title.png",
   "archive": "wick-tide",
+  "caanoo_menu": "caanoo",
   "entry": "tide.dum",
   "start": 1,
   "required": 75,
@@ -15,5 +20,15 @@
   "rig": "rigs/keeper.tscn",
   "save": "tide.sav",
   "prefs": "wick.cfg",
-  "licenses": ["FONT-LICENSE.txt","WICK-FONT-LICENSE.txt"]
+  "licenses": [
+    "FONT-LICENSE.txt",
+    "WICK-FONT-LICENSE.txt"
+  ],
+  "music": [
+    "assets/music/salt_quay.ogg",
+    "assets/music/moss_garden.ogg",
+    "assets/music/ember_kiln.ogg",
+    "assets/music/glass_reef.ogg",
+    "assets/music/boss_duel.ogg"
+  ]
 }

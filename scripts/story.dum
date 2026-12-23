@@ -1,0 +1,63 @@
+// Each group of three crossings ends with a page from the captain's log.
+string[] crossings = new string[] {
+    "The port is silent. Only my bell answers.",
+    "Salt on my hands. I never touched the sea.",
+    "A small shoe lies beside the rope.",
+    "The prints begin where the child stood.",
+    "A rope runs under the broken boards.",
+    "Three turns, just as she taught me.",
+    "I pull. Something pulls back.",
+    "An iron tooth rises through the foam.",
+    "The links are warm in my hand.",
+    "The last link bears a tiny green leaf.",
+    "The path shuts behind me.",
+    "A voice calls from under my feet.",
+    "I call back. The leaves go still.",
+    "My shadow turns before I do.",
+    "It points to a crack in the wall.",
+    "A grey flake lands on my sleeve.",
+    "It melts into a little black letter.",
+    "The earth beats like a drum.",
+    "A red light leaks through the roots.",
+    "I hold my lamp to the hollow trunk.",
+    "The kiln door has no handle.",
+    "I say my name. The door opens.",
+    "I cup a spark. It calls me Sol.",
+    "My lamp answers in a different color.",
+    "The flame sways to a tune I know.",
+    "I used to sing it on the quay.",
+    "A book lies open in the coals.",
+    "I pour the last of my water over it.",
+    "Blue lines spread across the page.",
+    "I know that handwriting.",
+    "The ink leads me to a silver shore.",
+    "My reflection is a wave too late.",
+    "I raise my lamp. She raises hers.",
+    "I reach out and touch cold glass.",
+    "A rope cuts across her palm.",
+    "I press my palm against hers.",
+    "A hairline of light runs between us.",
+    "The sea pours through the crack.",
+    "A shard lands in my hand.",
+    "It fits the lock above the tide.",
+    "I turn the key. The stars fall up.",
+    "A stair rises from the waves.",
+    "I climb past the highest window.",
+    "An anchor swings above the roofs.",
+    "The children call up to me.",
+    "Mother calls from the other side.",
+    "My shadow takes my hand.",
+    "We climb the last step together.",
+    "The knot gives way. The sea waits.",
+    "The bell is light enough for one hand."
+};
+
+// Chapters 0-4, endings 5-6, captain's log 7.
+void storyPlate(int scene) {
+    int key=200+scene;
+    if (canvasOp(4,key,0,0,0,0)!=0) return;
+    box(0,0,320,240,ink);
+    canvasOp(10,scene,0,0,0,0);
+    box(0,107,320,1,gold);
+    canvasOp(5,key,0,0,0,0);
+}

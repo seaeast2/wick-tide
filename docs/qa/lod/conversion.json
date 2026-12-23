@@ -1,0 +1,4131 @@
+{
+  "version": "DLO1.1",
+  "key": "f2137232ac626d823d5309bb56a0034548eccbdeeb53225c5be87a7fab2118e8",
+  "targets": [
+    0.5,
+    0.2
+  ],
+  "sha256": "f912ac34db9a37f2c9f9ed5391e6aa47d26638b3ca983fc6616f59463a9e0a66",
+  "models": [
+    {
+      "id": 0,
+      "vertices": 354,
+      "faces": 754,
+      "skinned": true,
+      "bounds": [
+        [
+          -50,
+          50
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -28,
+          28
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          634,
+          24
+        ],
+        [
+          "cluster",
+          515,
+          16
+        ],
+        [
+          "plane",
+          639,
+          0
+        ],
+        [
+          "plane",
+          526,
+          0
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "fallback": "no smaller passing candidate"
+        },
+        {
+          "tier": 2,
+          "method": "cluster",
+          "faces": 515,
+          "max_pixels": 16
+        }
+      ],
+      "locked": 162,
+      "color_edges": 834,
+      "sharp_edges": 425
+    },
+    {
+      "id": 1,
+      "vertices": 217,
+      "faces": 421,
+      "skinned": true,
+      "bounds": [
+        [
+          -55,
+          55
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -27,
+          27
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          353,
+          0
+        ],
+        [
+          "cluster",
+          284,
+          0
+        ],
+        [
+          "cluster",
+          207,
+          0
+        ],
+        [
+          "plane",
+          355,
+          30
+        ],
+        [
+          "plane",
+          291,
+          16
+        ],
+        [
+          "plane",
+          209,
+          0
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "fallback": "no smaller passing candidate"
+        },
+        {
+          "tier": 2,
+          "method": "plane",
+          "faces": 291,
+          "max_pixels": 16
+        }
+      ],
+      "locked": 86,
+      "color_edges": 508,
+      "sharp_edges": 262
+    },
+    {
+      "id": 2,
+      "vertices": 218,
+      "faces": 426,
+      "skinned": true,
+      "bounds": [
+        [
+          -46,
+          46
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -37,
+          37
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          357,
+          16
+        ],
+        [
+          "cluster",
+          295,
+          16
+        ],
+        [
+          "plane",
+          361,
+          24
+        ],
+        [
+          "plane",
+          296,
+          24
+        ],
+        [
+          "plane",
+          213,
+          0
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "fallback": "no smaller passing candidate"
+        },
+        {
+          "tier": 2,
+          "method": "plane",
+          "faces": 296,
+          "max_pixels": 24
+        }
+      ],
+      "locked": 96,
+      "color_edges": 507,
+      "sharp_edges": 310
+    },
+    {
+      "id": 3,
+      "vertices": 268,
+      "faces": 588,
+      "skinned": true,
+      "bounds": [
+        [
+          -55,
+          55
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -37,
+          37
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          486,
+          30
+        ],
+        [
+          "cluster",
+          402,
+          16
+        ],
+        [
+          "plane",
+          496,
+          30
+        ],
+        [
+          "plane",
+          404,
+          24
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "fallback": "no smaller passing candidate"
+        },
+        {
+          "tier": 2,
+          "method": "plane",
+          "faces": 404,
+          "max_pixels": 24
+        }
+      ],
+      "locked": 123,
+      "color_edges": 679,
+      "sharp_edges": 419
+    },
+    {
+      "id": 4,
+      "vertices": 224,
+      "faces": 451,
+      "skinned": true,
+      "bounds": [
+        [
+          -46,
+          46
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -37,
+          37
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          383,
+          30
+        ],
+        [
+          "cluster",
+          309,
+          16
+        ],
+        [
+          "cluster",
+          218,
+          0
+        ],
+        [
+          "plane",
+          382,
+          16
+        ],
+        [
+          "plane",
+          313,
+          16
+        ],
+        [
+          "plane",
+          221,
+          0
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "fallback": "no smaller passing candidate"
+        },
+        {
+          "tier": 2,
+          "method": "cluster",
+          "faces": 309,
+          "max_pixels": 16
+        }
+      ],
+      "locked": 79,
+      "color_edges": 482,
+      "sharp_edges": 333
+    },
+    {
+      "id": 5,
+      "vertices": 206,
+      "faces": 400,
+      "skinned": true,
+      "bounds": [
+        [
+          -55,
+          55
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -27,
+          27
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          337,
+          16
+        ],
+        [
+          "cluster",
+          271,
+          16
+        ],
+        [
+          "cluster",
+          192,
+          0
+        ],
+        [
+          "plane",
+          339,
+          30
+        ],
+        [
+          "plane",
+          280,
+          30
+        ],
+        [
+          "plane",
+          196,
+          0
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "fallback": "no smaller passing candidate"
+        },
+        {
+          "tier": 2,
+          "method": "plane",
+          "faces": 280,
+          "max_pixels": 30
+        }
+      ],
+      "locked": 76,
+      "color_edges": 464,
+      "sharp_edges": 234
+    },
+    {
+      "id": 6,
+      "vertices": 268,
+      "faces": 583,
+      "skinned": true,
+      "bounds": [
+        [
+          -55,
+          55
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -27,
+          27
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          491,
+          30
+        ],
+        [
+          "cluster",
+          401,
+          30
+        ],
+        [
+          "plane",
+          488,
+          30
+        ],
+        [
+          "plane",
+          401,
+          24
+        ],
+        [
+          "plane",
+          288,
+          0
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "fallback": "no smaller passing candidate"
+        },
+        {
+          "tier": 2,
+          "method": "cluster",
+          "faces": 401,
+          "max_pixels": 30
+        }
+      ],
+      "locked": 117,
+      "color_edges": 688,
+      "sharp_edges": 446
+    },
+    {
+      "id": 7,
+      "vertices": 245,
+      "faces": 540,
+      "skinned": true,
+      "bounds": [
+        [
+          -55,
+          55
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -27,
+          27
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          454,
+          30
+        ],
+        [
+          "cluster",
+          358,
+          0
+        ],
+        [
+          "cluster",
+          262,
+          0
+        ],
+        [
+          "plane",
+          458,
+          30
+        ],
+        [
+          "plane",
+          375,
+          24
+        ],
+        [
+          "plane",
+          260,
+          0
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "fallback": "no smaller passing candidate"
+        },
+        {
+          "tier": 2,
+          "method": "plane",
+          "faces": 375,
+          "max_pixels": 24
+        }
+      ],
+      "locked": 100,
+      "color_edges": 600,
+      "sharp_edges": 306
+    },
+    {
+      "id": 8,
+      "vertices": 237,
+      "faces": 497,
+      "skinned": true,
+      "bounds": [
+        [
+          -55,
+          55
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -27,
+          27
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          417,
+          30
+        ],
+        [
+          "cluster",
+          333,
+          16
+        ],
+        [
+          "plane",
+          420,
+          30
+        ],
+        [
+          "plane",
+          344,
+          24
+        ],
+        [
+          "plane",
+          241,
+          0
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "fallback": "no smaller passing candidate"
+        },
+        {
+          "tier": 2,
+          "method": "plane",
+          "faces": 344,
+          "max_pixels": 24
+        }
+      ],
+      "locked": 99,
+      "color_edges": 585,
+      "sharp_edges": 332
+    },
+    {
+      "id": 9,
+      "vertices": 264,
+      "faces": 540,
+      "skinned": true,
+      "bounds": [
+        [
+          -55,
+          55
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -27,
+          27
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          453,
+          0
+        ],
+        [
+          "cluster",
+          370,
+          0
+        ],
+        [
+          "plane",
+          456,
+          16
+        ],
+        [
+          "plane",
+          376,
+          16
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "fallback": "no smaller passing candidate"
+        },
+        {
+          "tier": 2,
+          "method": "plane",
+          "faces": 376,
+          "max_pixels": 16
+        }
+      ],
+      "locked": 117,
+      "color_edges": 565,
+      "sharp_edges": 355
+    },
+    {
+      "id": 10,
+      "vertices": 175,
+      "faces": 346,
+      "skinned": false,
+      "bounds": [
+        [
+          -26,
+          26
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -26,
+          26
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          293,
+          80
+        ],
+        [
+          "cluster",
+          241,
+          80
+        ],
+        [
+          "cluster",
+          173,
+          24
+        ],
+        [
+          "cluster",
+          121,
+          24
+        ],
+        [
+          "cluster",
+          68,
+          0
+        ],
+        [
+          "plane",
+          294,
+          96
+        ],
+        [
+          "plane",
+          242,
+          64
+        ],
+        [
+          "plane",
+          172,
+          32
+        ],
+        [
+          "plane",
+          120,
+          30
+        ],
+        [
+          "plane",
+          68,
+          30
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "method": "plane",
+          "faces": 172,
+          "max_pixels": 32
+        },
+        {
+          "tier": 2,
+          "method": "plane",
+          "faces": 68,
+          "max_pixels": 30
+        }
+      ],
+      "locked": 4,
+      "color_edges": 375,
+      "sharp_edges": 117
+    },
+    {
+      "id": 11,
+      "vertices": 508,
+      "faces": 938,
+      "skinned": false,
+      "bounds": [
+        [
+          -77,
+          77
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -51,
+          51
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          795,
+          40
+        ],
+        [
+          "cluster",
+          653,
+          32
+        ],
+        [
+          "cluster",
+          459,
+          24
+        ],
+        [
+          "cluster",
+          317,
+          24
+        ],
+        [
+          "plane",
+          797,
+          48
+        ],
+        [
+          "plane",
+          656,
+          32
+        ],
+        [
+          "plane",
+          469,
+          32
+        ],
+        [
+          "plane",
+          328,
+          32
+        ],
+        [
+          "plane",
+          185,
+          24
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "method": "plane",
+          "faces": 469,
+          "max_pixels": 32
+        },
+        {
+          "tier": 2,
+          "method": "plane",
+          "faces": 185,
+          "max_pixels": 24
+        }
+      ],
+      "locked": 6,
+      "color_edges": 805,
+      "sharp_edges": 499
+    },
+    {
+      "id": 12,
+      "vertices": 173,
+      "faces": 366,
+      "skinned": false,
+      "bounds": [
+        [
+          -17,
+          17
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -17,
+          17
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          301,
+          48
+        ],
+        [
+          "cluster",
+          240,
+          30
+        ],
+        [
+          "cluster",
+          164,
+          30
+        ],
+        [
+          "cluster",
+          110,
+          30
+        ],
+        [
+          "cluster",
+          58,
+          16
+        ],
+        [
+          "plane",
+          308,
+          96
+        ],
+        [
+          "plane",
+          246,
+          30
+        ],
+        [
+          "plane",
+          171,
+          30
+        ],
+        [
+          "plane",
+          111,
+          30
+        ],
+        [
+          "plane",
+          62,
+          0
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "method": "cluster",
+          "faces": 301,
+          "max_pixels": 48
+        },
+        {
+          "tier": 2,
+          "method": "cluster",
+          "faces": 58,
+          "max_pixels": 16
+        }
+      ],
+      "locked": 6,
+      "color_edges": 342,
+      "sharp_edges": 250
+    },
+    {
+      "id": 13,
+      "vertices": 53,
+      "faces": 86,
+      "skinned": false,
+      "bounds": [
+        [
+          -4,
+          4
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -9,
+          9
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          71,
+          48
+        ],
+        [
+          "cluster",
+          58,
+          32
+        ],
+        [
+          "cluster",
+          39,
+          16
+        ],
+        [
+          "plane",
+          73,
+          40
+        ],
+        [
+          "plane",
+          58,
+          40
+        ],
+        [
+          "plane",
+          42,
+          0
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "method": "plane",
+          "faces": 58,
+          "max_pixels": 40
+        },
+        {
+          "tier": 2,
+          "method": "cluster",
+          "faces": 39,
+          "max_pixels": 16
+        }
+      ],
+      "locked": 23,
+      "color_edges": 54,
+      "sharp_edges": 76
+    },
+    {
+      "id": 14,
+      "vertices": 183,
+      "faces": 367,
+      "skinned": false,
+      "bounds": [
+        [
+          -4,
+          4
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -26,
+          26
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          311,
+          80
+        ],
+        [
+          "cluster",
+          252,
+          30
+        ],
+        [
+          "cluster",
+          180,
+          30
+        ],
+        [
+          "cluster",
+          118,
+          30
+        ],
+        [
+          "plane",
+          305,
+          40
+        ],
+        [
+          "plane",
+          254,
+          30
+        ],
+        [
+          "plane",
+          180,
+          30
+        ],
+        [
+          "plane",
+          126,
+          16
+        ],
+        [
+          "plane",
+          68,
+          16
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "method": "cluster",
+          "faces": 311,
+          "max_pixels": 80
+        },
+        {
+          "tier": 2,
+          "method": "plane",
+          "faces": 68,
+          "max_pixels": 16
+        }
+      ],
+      "locked": 17,
+      "color_edges": 330,
+      "sharp_edges": 293
+    },
+    {
+      "id": 15,
+      "vertices": 121,
+      "faces": 238,
+      "skinned": false,
+      "bounds": [
+        [
+          -4,
+          4
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -12,
+          12
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          199,
+          30
+        ],
+        [
+          "cluster",
+          163,
+          0
+        ],
+        [
+          "cluster",
+          115,
+          0
+        ],
+        [
+          "cluster",
+          76,
+          0
+        ],
+        [
+          "plane",
+          200,
+          30
+        ],
+        [
+          "plane",
+          166,
+          16
+        ],
+        [
+          "plane",
+          116,
+          16
+        ],
+        [
+          "plane",
+          80,
+          0
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "fallback": "no smaller passing candidate"
+        },
+        {
+          "tier": 2,
+          "method": "plane",
+          "faces": 116,
+          "max_pixels": 16
+        }
+      ],
+      "locked": 22,
+      "color_edges": 257,
+      "sharp_edges": 143
+    },
+    {
+      "id": 16,
+      "vertices": 168,
+      "faces": 336,
+      "skinned": false,
+      "bounds": [
+        [
+          -14,
+          14
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -27,
+          27
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          284,
+          32
+        ],
+        [
+          "cluster",
+          234,
+          32
+        ],
+        [
+          "cluster",
+          167,
+          30
+        ],
+        [
+          "cluster",
+          111,
+          16
+        ],
+        [
+          "plane",
+          284,
+          96
+        ],
+        [
+          "plane",
+          234,
+          48
+        ],
+        [
+          "plane",
+          167,
+          32
+        ],
+        [
+          "plane",
+          115,
+          32
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "method": "plane",
+          "faces": 167,
+          "max_pixels": 32
+        },
+        {
+          "tier": 2,
+          "method": "plane",
+          "faces": 115,
+          "max_pixels": 32
+        }
+      ],
+      "locked": 24,
+      "color_edges": 297,
+      "sharp_edges": 136
+    },
+    {
+      "id": 17,
+      "vertices": 38,
+      "faces": 45,
+      "skinned": false,
+      "bounds": [
+        [
+          -4,
+          4
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -4,
+          4
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          37,
+          64
+        ],
+        [
+          "cluster",
+          29,
+          48
+        ],
+        [
+          "cluster",
+          21,
+          0
+        ],
+        [
+          "cluster",
+          12,
+          0
+        ],
+        [
+          "cluster",
+          6,
+          0
+        ],
+        [
+          "plane",
+          38,
+          80
+        ],
+        [
+          "plane",
+          29,
+          64
+        ],
+        [
+          "plane",
+          21,
+          24
+        ],
+        [
+          "plane",
+          15,
+          24
+        ],
+        [
+          "plane",
+          6,
+          0
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "method": "cluster",
+          "faces": 29,
+          "max_pixels": 48
+        },
+        {
+          "tier": 2,
+          "method": "plane",
+          "faces": 15,
+          "max_pixels": 24
+        }
+      ],
+      "locked": 9,
+      "color_edges": 44,
+      "sharp_edges": 46
+    },
+    {
+      "id": 18,
+      "vertices": 100,
+      "faces": 149,
+      "skinned": false,
+      "bounds": [
+        [
+          -4,
+          4
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -11,
+          11
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          123,
+          32
+        ],
+        [
+          "cluster",
+          100,
+          32
+        ],
+        [
+          "cluster",
+          65,
+          0
+        ],
+        [
+          "cluster",
+          48,
+          0
+        ],
+        [
+          "cluster",
+          26,
+          0
+        ],
+        [
+          "plane",
+          123,
+          96
+        ],
+        [
+          "plane",
+          102,
+          32
+        ],
+        [
+          "plane",
+          74,
+          0
+        ],
+        [
+          "plane",
+          50,
+          0
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "method": "cluster",
+          "faces": 100,
+          "max_pixels": 32
+        },
+        {
+          "tier": 2,
+          "fallback": "no smaller passing candidate"
+        }
+      ],
+      "locked": 14,
+      "color_edges": 94,
+      "sharp_edges": 127
+    },
+    {
+      "id": 19,
+      "vertices": 263,
+      "faces": 505,
+      "skinned": false,
+      "bounds": [
+        [
+          -35,
+          35
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -6,
+          6
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          425,
+          30
+        ],
+        [
+          "cluster",
+          347,
+          30
+        ],
+        [
+          "cluster",
+          243,
+          16
+        ],
+        [
+          "cluster",
+          167,
+          16
+        ],
+        [
+          "plane",
+          429,
+          64
+        ],
+        [
+          "plane",
+          350,
+          32
+        ],
+        [
+          "plane",
+          244,
+          16
+        ],
+        [
+          "plane",
+          165,
+          16
+        ],
+        [
+          "plane",
+          89,
+          16
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "method": "plane",
+          "faces": 350,
+          "max_pixels": 32
+        },
+        {
+          "tier": 2,
+          "method": "plane",
+          "faces": 89,
+          "max_pixels": 16
+        }
+      ],
+      "locked": 6,
+      "color_edges": 457,
+      "sharp_edges": 316
+    },
+    {
+      "id": 20,
+      "vertices": 409,
+      "faces": 763,
+      "skinned": false,
+      "bounds": [
+        [
+          -57,
+          57
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -36,
+          36
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          647,
+          30
+        ],
+        [
+          "cluster",
+          530,
+          24
+        ],
+        [
+          "cluster",
+          367,
+          24
+        ],
+        [
+          "cluster",
+          255,
+          24
+        ],
+        [
+          "cluster",
+          141,
+          24
+        ],
+        [
+          "plane",
+          648,
+          96
+        ],
+        [
+          "plane",
+          533,
+          30
+        ],
+        [
+          "plane",
+          381,
+          24
+        ],
+        [
+          "plane",
+          265,
+          24
+        ],
+        [
+          "plane",
+          147,
+          24
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "method": "plane",
+          "faces": 648,
+          "max_pixels": 96
+        },
+        {
+          "tier": 2,
+          "method": "plane",
+          "faces": 147,
+          "max_pixels": 24
+        }
+      ],
+      "locked": 6,
+      "color_edges": 748,
+      "sharp_edges": 458
+    },
+    {
+      "id": 21,
+      "vertices": 388,
+      "faces": 732,
+      "skinned": false,
+      "bounds": [
+        [
+          -77,
+          77
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -26,
+          26
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          620,
+          24
+        ],
+        [
+          "cluster",
+          509,
+          24
+        ],
+        [
+          "cluster",
+          362,
+          24
+        ],
+        [
+          "cluster",
+          251,
+          24
+        ],
+        [
+          "cluster",
+          138,
+          16
+        ],
+        [
+          "plane",
+          620,
+          56
+        ],
+        [
+          "plane",
+          511,
+          80
+        ],
+        [
+          "plane",
+          365,
+          30
+        ],
+        [
+          "plane",
+          251,
+          24
+        ],
+        [
+          "plane",
+          130,
+          16
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "method": "plane",
+          "faces": 511,
+          "max_pixels": 80
+        },
+        {
+          "tier": 2,
+          "method": "cluster",
+          "faces": 138,
+          "max_pixels": 16
+        }
+      ],
+      "locked": 6,
+      "color_edges": 681,
+      "sharp_edges": 495
+    },
+    {
+      "id": 22,
+      "vertices": 149,
+      "faces": 300,
+      "skinned": false,
+      "bounds": [
+        [
+          -32,
+          32
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -32,
+          32
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          254,
+          40
+        ],
+        [
+          "cluster",
+          207,
+          30
+        ],
+        [
+          "cluster",
+          141,
+          30
+        ],
+        [
+          "cluster",
+          99,
+          30
+        ],
+        [
+          "cluster",
+          55,
+          24
+        ],
+        [
+          "plane",
+          255,
+          32
+        ],
+        [
+          "plane",
+          207,
+          32
+        ],
+        [
+          "plane",
+          148,
+          30
+        ],
+        [
+          "plane",
+          102,
+          30
+        ],
+        [
+          "plane",
+          59,
+          16
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "method": "plane",
+          "faces": 207,
+          "max_pixels": 32
+        },
+        {
+          "tier": 2,
+          "method": "cluster",
+          "faces": 55,
+          "max_pixels": 24
+        }
+      ],
+      "locked": 5,
+      "color_edges": 265,
+      "sharp_edges": 189
+    },
+    {
+      "id": 23,
+      "vertices": 34,
+      "faces": 64,
+      "skinned": false,
+      "bounds": [
+        [
+          -14,
+          14
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -50,
+          50
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          54,
+          30
+        ],
+        [
+          "cluster",
+          44,
+          30
+        ],
+        [
+          "cluster",
+          32,
+          30
+        ],
+        [
+          "cluster",
+          22,
+          24
+        ],
+        [
+          "cluster",
+          11,
+          16
+        ],
+        [
+          "plane",
+          54,
+          96
+        ],
+        [
+          "plane",
+          44,
+          96
+        ],
+        [
+          "plane",
+          31,
+          30
+        ],
+        [
+          "plane",
+          21,
+          30
+        ],
+        [
+          "plane",
+          12,
+          0
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "method": "plane",
+          "faces": 44,
+          "max_pixels": 96
+        },
+        {
+          "tier": 2,
+          "method": "cluster",
+          "faces": 11,
+          "max_pixels": 16
+        }
+      ],
+      "locked": 4,
+      "color_edges": 49,
+      "sharp_edges": 44
+    },
+    {
+      "id": 24,
+      "vertices": 326,
+      "faces": 680,
+      "skinned": false,
+      "bounds": [
+        [
+          -49,
+          49
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -49,
+          49
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          575,
+          30
+        ],
+        [
+          "cluster",
+          472,
+          30
+        ],
+        [
+          "cluster",
+          327,
+          16
+        ],
+        [
+          "cluster",
+          220,
+          24
+        ],
+        [
+          "cluster",
+          125,
+          16
+        ],
+        [
+          "plane",
+          578,
+          64
+        ],
+        [
+          "plane",
+          472,
+          30
+        ],
+        [
+          "plane",
+          335,
+          30
+        ],
+        [
+          "plane",
+          232,
+          30
+        ],
+        [
+          "plane",
+          123,
+          16
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "method": "plane",
+          "faces": 578,
+          "max_pixels": 64
+        },
+        {
+          "tier": 2,
+          "method": "cluster",
+          "faces": 125,
+          "max_pixels": 16
+        }
+      ],
+      "locked": 6,
+      "color_edges": 534,
+      "sharp_edges": 548
+    },
+    {
+      "id": 25,
+      "vertices": 169,
+      "faces": 316,
+      "skinned": false,
+      "bounds": [
+        [
+          -69,
+          69
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -89,
+          89
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          268,
+          16
+        ],
+        [
+          "cluster",
+          218,
+          0
+        ],
+        [
+          "cluster",
+          152,
+          0
+        ],
+        [
+          "cluster",
+          105,
+          0
+        ],
+        [
+          "plane",
+          265,
+          30
+        ],
+        [
+          "plane",
+          217,
+          16
+        ],
+        [
+          "plane",
+          156,
+          16
+        ],
+        [
+          "plane",
+          106,
+          16
+        ],
+        [
+          "plane",
+          60,
+          0
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "fallback": "no smaller passing candidate"
+        },
+        {
+          "tier": 2,
+          "method": "plane",
+          "faces": 106,
+          "max_pixels": 16
+        }
+      ],
+      "locked": 6,
+      "color_edges": 313,
+      "sharp_edges": 168
+    },
+    {
+      "id": 26,
+      "vertices": 301,
+      "faces": 528,
+      "skinned": false,
+      "bounds": [
+        [
+          -96,
+          96
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -107,
+          107
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          446,
+          16
+        ],
+        [
+          "cluster",
+          362,
+          0
+        ],
+        [
+          "cluster",
+          243,
+          0
+        ],
+        [
+          "cluster",
+          160,
+          0
+        ],
+        [
+          "plane",
+          448,
+          16
+        ],
+        [
+          "plane",
+          369,
+          16
+        ],
+        [
+          "plane",
+          260,
+          16
+        ],
+        [
+          "plane",
+          175,
+          0
+        ],
+        [
+          "plane",
+          87,
+          0
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "fallback": "no smaller passing candidate"
+        },
+        {
+          "tier": 2,
+          "method": "plane",
+          "faces": 260,
+          "max_pixels": 16
+        }
+      ],
+      "locked": 5,
+      "color_edges": 468,
+      "sharp_edges": 388
+    },
+    {
+      "id": 27,
+      "vertices": 254,
+      "faces": 409,
+      "skinned": false,
+      "bounds": [
+        [
+          -26,
+          26
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -64,
+          64
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          341,
+          30
+        ],
+        [
+          "cluster",
+          274,
+          24
+        ],
+        [
+          "cluster",
+          188,
+          16
+        ],
+        [
+          "cluster",
+          125,
+          16
+        ],
+        [
+          "cluster",
+          67,
+          0
+        ],
+        [
+          "plane",
+          342,
+          0
+        ],
+        [
+          "plane",
+          286,
+          0
+        ],
+        [
+          "plane",
+          199,
+          0
+        ],
+        [
+          "plane",
+          132,
+          0
+        ],
+        [
+          "plane",
+          74,
+          0
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "fallback": "no smaller passing candidate"
+        },
+        {
+          "tier": 2,
+          "method": "cluster",
+          "faces": 125,
+          "max_pixels": 16
+        }
+      ],
+      "locked": 6,
+      "color_edges": 428,
+      "sharp_edges": 270
+    },
+    {
+      "id": 28,
+      "vertices": 28,
+      "faces": 52,
+      "skinned": false,
+      "bounds": [
+        [
+          -28,
+          28
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -28,
+          28
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          44,
+          30
+        ],
+        [
+          "cluster",
+          33,
+          0
+        ],
+        [
+          "cluster",
+          25,
+          0
+        ],
+        [
+          "cluster",
+          17,
+          0
+        ],
+        [
+          "plane",
+          44,
+          30
+        ],
+        [
+          "plane",
+          36,
+          30
+        ],
+        [
+          "plane",
+          26,
+          24
+        ],
+        [
+          "plane",
+          17,
+          0
+        ],
+        [
+          "plane",
+          9,
+          0
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "fallback": "no smaller passing candidate"
+        },
+        {
+          "tier": 2,
+          "method": "plane",
+          "faces": 26,
+          "max_pixels": 24
+        }
+      ],
+      "locked": 6,
+      "color_edges": 60,
+      "sharp_edges": 34
+    },
+    {
+      "id": 29,
+      "vertices": 19,
+      "faces": 32,
+      "skinned": false,
+      "bounds": [
+        [
+          -37,
+          37
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -27,
+          27
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          27,
+          32
+        ],
+        [
+          "cluster",
+          22,
+          0
+        ],
+        [
+          "cluster",
+          16,
+          0
+        ],
+        [
+          "cluster",
+          10,
+          0
+        ],
+        [
+          "plane",
+          27,
+          96
+        ],
+        [
+          "plane",
+          20,
+          0
+        ],
+        [
+          "plane",
+          15,
+          0
+        ],
+        [
+          "plane",
+          10,
+          0
+        ],
+        [
+          "plane",
+          6,
+          0
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "method": "plane",
+          "faces": 27,
+          "max_pixels": 96
+        },
+        {
+          "tier": 2,
+          "fallback": "no smaller passing candidate"
+        }
+      ],
+      "locked": 6,
+      "color_edges": 36,
+      "sharp_edges": 20
+    },
+    {
+      "id": 30,
+      "vertices": 12,
+      "faces": 20,
+      "skinned": false,
+      "bounds": [
+        [
+          -24,
+          24
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -24,
+          24
+        ]
+      ],
+      "trials": [],
+      "tiers": [],
+      "fallback": "small model"
+    },
+    {
+      "id": 31,
+      "vertices": 204,
+      "faces": 355,
+      "skinned": false,
+      "bounds": [
+        [
+          -80,
+          80
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -88,
+          88
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          295,
+          0
+        ],
+        [
+          "cluster",
+          239,
+          0
+        ],
+        [
+          "cluster",
+          168,
+          0
+        ],
+        [
+          "cluster",
+          116,
+          0
+        ],
+        [
+          "cluster",
+          66,
+          0
+        ],
+        [
+          "plane",
+          300,
+          16
+        ],
+        [
+          "plane",
+          245,
+          0
+        ],
+        [
+          "plane",
+          176,
+          0
+        ],
+        [
+          "plane",
+          122,
+          0
+        ],
+        [
+          "plane",
+          62,
+          0
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "fallback": "no smaller passing candidate"
+        },
+        {
+          "tier": 2,
+          "method": "plane",
+          "faces": 300,
+          "max_pixels": 16
+        }
+      ],
+      "locked": 4,
+      "color_edges": 400,
+      "sharp_edges": 214
+    },
+    {
+      "id": 32,
+      "vertices": 49,
+      "faces": 66,
+      "skinned": false,
+      "bounds": [
+        [
+          -36,
+          36
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -28,
+          28
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          52,
+          0
+        ],
+        [
+          "cluster",
+          40,
+          0
+        ],
+        [
+          "cluster",
+          25,
+          0
+        ],
+        [
+          "cluster",
+          13,
+          0
+        ],
+        [
+          "cluster",
+          6,
+          0
+        ],
+        [
+          "plane",
+          56,
+          0
+        ],
+        [
+          "plane",
+          42,
+          0
+        ],
+        [
+          "plane",
+          29,
+          0
+        ],
+        [
+          "plane",
+          18,
+          0
+        ],
+        [
+          "plane",
+          10,
+          0
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "fallback": "no smaller passing candidate"
+        },
+        {
+          "tier": 2,
+          "fallback": "no smaller passing candidate"
+        }
+      ],
+      "locked": 6,
+      "color_edges": 69,
+      "sharp_edges": 71
+    },
+    {
+      "id": 33,
+      "vertices": 57,
+      "faces": 110,
+      "skinned": false,
+      "bounds": [
+        [
+          -64,
+          64
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -88,
+          88
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          92,
+          16
+        ],
+        [
+          "cluster",
+          76,
+          16
+        ],
+        [
+          "cluster",
+          52,
+          16
+        ],
+        [
+          "cluster",
+          37,
+          0
+        ],
+        [
+          "plane",
+          92,
+          16
+        ],
+        [
+          "plane",
+          76,
+          16
+        ],
+        [
+          "plane",
+          53,
+          16
+        ],
+        [
+          "plane",
+          38,
+          0
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "fallback": "no smaller passing candidate"
+        },
+        {
+          "tier": 2,
+          "method": "cluster",
+          "faces": 52,
+          "max_pixels": 16
+        }
+      ],
+      "locked": 6,
+      "color_edges": 89,
+      "sharp_edges": 81
+    },
+    {
+      "id": 34,
+      "vertices": 45,
+      "faces": 86,
+      "skinned": false,
+      "bounds": [
+        [
+          -28,
+          28
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -28,
+          28
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          72,
+          30
+        ],
+        [
+          "cluster",
+          60,
+          30
+        ],
+        [
+          "cluster",
+          42,
+          16
+        ],
+        [
+          "cluster",
+          29,
+          0
+        ],
+        [
+          "plane",
+          72,
+          30
+        ],
+        [
+          "plane",
+          60,
+          24
+        ],
+        [
+          "plane",
+          42,
+          16
+        ],
+        [
+          "plane",
+          30,
+          16
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "fallback": "no smaller passing candidate"
+        },
+        {
+          "tier": 2,
+          "method": "plane",
+          "faces": 30,
+          "max_pixels": 16
+        }
+      ],
+      "locked": 4,
+      "color_edges": 86,
+      "sharp_edges": 60
+    },
+    {
+      "id": 35,
+      "vertices": 72,
+      "faces": 126,
+      "skinned": false,
+      "bounds": [
+        [
+          -14,
+          14
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -14,
+          14
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          106,
+          96
+        ],
+        [
+          "cluster",
+          88,
+          30
+        ],
+        [
+          "cluster",
+          60,
+          16
+        ],
+        [
+          "cluster",
+          42,
+          16
+        ],
+        [
+          "cluster",
+          24,
+          0
+        ],
+        [
+          "plane",
+          106,
+          30
+        ],
+        [
+          "plane",
+          88,
+          30
+        ],
+        [
+          "plane",
+          62,
+          30
+        ],
+        [
+          "plane",
+          42,
+          24
+        ],
+        [
+          "plane",
+          19,
+          16
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "method": "cluster",
+          "faces": 106,
+          "max_pixels": 96
+        },
+        {
+          "tier": 2,
+          "method": "plane",
+          "faces": 19,
+          "max_pixels": 16
+        }
+      ],
+      "locked": 5,
+      "color_edges": 89,
+      "sharp_edges": 79
+    },
+    {
+      "id": 36,
+      "vertices": 162,
+      "faces": 296,
+      "skinned": false,
+      "bounds": [
+        [
+          -104,
+          104
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -32,
+          32
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          248,
+          16
+        ],
+        [
+          "cluster",
+          206,
+          16
+        ],
+        [
+          "cluster",
+          141,
+          16
+        ],
+        [
+          "cluster",
+          96,
+          16
+        ],
+        [
+          "cluster",
+          51,
+          0
+        ],
+        [
+          "plane",
+          248,
+          32
+        ],
+        [
+          "plane",
+          203,
+          16
+        ],
+        [
+          "plane",
+          146,
+          16
+        ],
+        [
+          "plane",
+          97,
+          16
+        ],
+        [
+          "plane",
+          50,
+          0
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "method": "plane",
+          "faces": 248,
+          "max_pixels": 32
+        },
+        {
+          "tier": 2,
+          "method": "cluster",
+          "faces": 96,
+          "max_pixels": 16
+        }
+      ],
+      "locked": 6,
+      "color_edges": 389,
+      "sharp_edges": 141
+    },
+    {
+      "id": 37,
+      "vertices": 84,
+      "faces": 156,
+      "skinned": false,
+      "bounds": [
+        [
+          -64,
+          64
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -56,
+          56
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          132,
+          30
+        ],
+        [
+          "cluster",
+          107,
+          16
+        ],
+        [
+          "cluster",
+          76,
+          0
+        ],
+        [
+          "cluster",
+          51,
+          0
+        ],
+        [
+          "plane",
+          132,
+          30
+        ],
+        [
+          "plane",
+          108,
+          30
+        ],
+        [
+          "plane",
+          76,
+          0
+        ],
+        [
+          "plane",
+          52,
+          0
+        ],
+        [
+          "plane",
+          24,
+          0
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "fallback": "no smaller passing candidate"
+        },
+        {
+          "tier": 2,
+          "method": "plane",
+          "faces": 108,
+          "max_pixels": 30
+        }
+      ],
+      "locked": 6,
+      "color_edges": 184,
+      "sharp_edges": 94
+    },
+    {
+      "id": 38,
+      "vertices": 107,
+      "faces": 196,
+      "skinned": false,
+      "bounds": [
+        [
+          -48,
+          48
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -48,
+          48
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          166,
+          30
+        ],
+        [
+          "cluster",
+          134,
+          30
+        ],
+        [
+          "cluster",
+          95,
+          24
+        ],
+        [
+          "cluster",
+          64,
+          16
+        ],
+        [
+          "plane",
+          166,
+          24
+        ],
+        [
+          "plane",
+          136,
+          30
+        ],
+        [
+          "plane",
+          95,
+          30
+        ],
+        [
+          "plane",
+          63,
+          16
+        ],
+        [
+          "plane",
+          30,
+          0
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "fallback": "no smaller passing candidate"
+        },
+        {
+          "tier": 2,
+          "method": "plane",
+          "faces": 63,
+          "max_pixels": 16
+        }
+      ],
+      "locked": 5,
+      "color_edges": 169,
+      "sharp_edges": 138
+    },
+    {
+      "id": 39,
+      "vertices": 54,
+      "faces": 92,
+      "skinned": false,
+      "bounds": [
+        [
+          -43,
+          43
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -43,
+          43
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          78,
+          30
+        ],
+        [
+          "cluster",
+          62,
+          0
+        ],
+        [
+          "cluster",
+          42,
+          0
+        ],
+        [
+          "cluster",
+          31,
+          0
+        ],
+        [
+          "plane",
+          78,
+          56
+        ],
+        [
+          "plane",
+          59,
+          40
+        ],
+        [
+          "plane",
+          43,
+          16
+        ],
+        [
+          "plane",
+          30,
+          0
+        ],
+        [
+          "plane",
+          15,
+          0
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "method": "plane",
+          "faces": 59,
+          "max_pixels": 40
+        },
+        {
+          "tier": 2,
+          "method": "plane",
+          "faces": 43,
+          "max_pixels": 16
+        }
+      ],
+      "locked": 6,
+      "color_edges": 86,
+      "sharp_edges": 53
+    },
+    {
+      "id": 40,
+      "vertices": 39,
+      "faces": 66,
+      "skinned": false,
+      "bounds": [
+        [
+          -57,
+          57
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -57,
+          57
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          55,
+          24
+        ],
+        [
+          "cluster",
+          46,
+          16
+        ],
+        [
+          "cluster",
+          30,
+          0
+        ],
+        [
+          "plane",
+          56,
+          30
+        ],
+        [
+          "plane",
+          46,
+          30
+        ],
+        [
+          "plane",
+          32,
+          16
+        ],
+        [
+          "plane",
+          22,
+          16
+        ],
+        [
+          "plane",
+          11,
+          16
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "fallback": "no smaller passing candidate"
+        },
+        {
+          "tier": 2,
+          "method": "plane",
+          "faces": 11,
+          "max_pixels": 16
+        }
+      ],
+      "locked": 5,
+      "color_edges": 75,
+      "sharp_edges": 43
+    },
+    {
+      "id": 41,
+      "vertices": 59,
+      "faces": 100,
+      "skinned": false,
+      "bounds": [
+        [
+          -43,
+          43
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -21,
+          21
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          84,
+          30
+        ],
+        [
+          "cluster",
+          69,
+          30
+        ],
+        [
+          "cluster",
+          49,
+          16
+        ],
+        [
+          "cluster",
+          33,
+          16
+        ],
+        [
+          "cluster",
+          17,
+          0
+        ],
+        [
+          "plane",
+          84,
+          30
+        ],
+        [
+          "plane",
+          69,
+          16
+        ],
+        [
+          "plane",
+          49,
+          16
+        ],
+        [
+          "plane",
+          34,
+          16
+        ],
+        [
+          "plane",
+          19,
+          16
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "fallback": "no smaller passing candidate"
+        },
+        {
+          "tier": 2,
+          "method": "plane",
+          "faces": 19,
+          "max_pixels": 16
+        }
+      ],
+      "locked": 6,
+      "color_edges": 136,
+      "sharp_edges": 43
+    },
+    {
+      "id": 42,
+      "vertices": 98,
+      "faces": 194,
+      "skinned": false,
+      "bounds": [
+        [
+          -23,
+          23
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -23,
+          23
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          163,
+          96
+        ],
+        [
+          "cluster",
+          135,
+          30
+        ],
+        [
+          "cluster",
+          97,
+          30
+        ],
+        [
+          "cluster",
+          65,
+          24
+        ],
+        [
+          "plane",
+          163,
+          96
+        ],
+        [
+          "plane",
+          134,
+          96
+        ],
+        [
+          "plane",
+          95,
+          96
+        ],
+        [
+          "plane",
+          67,
+          96
+        ],
+        [
+          "plane",
+          38,
+          30
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "method": "plane",
+          "faces": 95,
+          "max_pixels": 96
+        },
+        {
+          "tier": 2,
+          "method": "plane",
+          "faces": 38,
+          "max_pixels": 30
+        }
+      ],
+      "locked": 4,
+      "color_edges": 181,
+      "sharp_edges": 83
+    },
+    {
+      "id": 43,
+      "vertices": 154,
+      "faces": 347,
+      "skinned": false,
+      "bounds": [
+        [
+          -73,
+          73
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -55,
+          55
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          292,
+          24
+        ],
+        [
+          "cluster",
+          238,
+          16
+        ],
+        [
+          "cluster",
+          166,
+          16
+        ],
+        [
+          "cluster",
+          110,
+          16
+        ],
+        [
+          "plane",
+          291,
+          80
+        ],
+        [
+          "plane",
+          237,
+          24
+        ],
+        [
+          "plane",
+          171,
+          24
+        ],
+        [
+          "plane",
+          121,
+          16
+        ],
+        [
+          "plane",
+          59,
+          16
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "method": "plane",
+          "faces": 291,
+          "max_pixels": 80
+        },
+        {
+          "tier": 2,
+          "method": "plane",
+          "faces": 59,
+          "max_pixels": 16
+        }
+      ],
+      "locked": 6,
+      "color_edges": 273,
+      "sharp_edges": 227
+    },
+    {
+      "id": 44,
+      "vertices": 36,
+      "faces": 78,
+      "skinned": false,
+      "bounds": [
+        [
+          -13,
+          13
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -13,
+          13
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          60,
+          30
+        ],
+        [
+          "cluster",
+          46,
+          30
+        ],
+        [
+          "cluster",
+          30,
+          24
+        ],
+        [
+          "cluster",
+          23,
+          24
+        ],
+        [
+          "plane",
+          63,
+          30
+        ],
+        [
+          "plane",
+          47,
+          24
+        ],
+        [
+          "plane",
+          31,
+          16
+        ],
+        [
+          "plane",
+          19,
+          16
+        ],
+        [
+          "plane",
+          8,
+          0
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "fallback": "no smaller passing candidate"
+        },
+        {
+          "tier": 2,
+          "method": "cluster",
+          "faces": 23,
+          "max_pixels": 24
+        }
+      ],
+      "locked": 6,
+      "color_edges": 54,
+      "sharp_edges": 60
+    },
+    {
+      "id": 45,
+      "vertices": 50,
+      "faces": 98,
+      "skinned": false,
+      "bounds": [
+        [
+          -5,
+          5
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -9,
+          9
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          82,
+          32
+        ],
+        [
+          "cluster",
+          67,
+          30
+        ],
+        [
+          "cluster",
+          49,
+          30
+        ],
+        [
+          "cluster",
+          33,
+          0
+        ],
+        [
+          "plane",
+          82,
+          64
+        ],
+        [
+          "plane",
+          65,
+          30
+        ],
+        [
+          "plane",
+          44,
+          16
+        ],
+        [
+          "plane",
+          32,
+          16
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "method": "plane",
+          "faces": 82,
+          "max_pixels": 64
+        },
+        {
+          "tier": 2,
+          "method": "plane",
+          "faces": 32,
+          "max_pixels": 16
+        }
+      ],
+      "locked": 9,
+      "color_edges": 94,
+      "sharp_edges": 65
+    },
+    {
+      "id": 46,
+      "vertices": 283,
+      "faces": 610,
+      "skinned": true,
+      "bounds": [
+        [
+          -43,
+          43
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -28,
+          28
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          508,
+          30
+        ],
+        [
+          "cluster",
+          407,
+          16
+        ],
+        [
+          "cluster",
+          295,
+          0
+        ],
+        [
+          "plane",
+          515,
+          32
+        ],
+        [
+          "plane",
+          420,
+          24
+        ],
+        [
+          "plane",
+          298,
+          0
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "method": "plane",
+          "faces": 515,
+          "max_pixels": 32
+        },
+        {
+          "tier": 2,
+          "method": "plane",
+          "faces": 420,
+          "max_pixels": 24
+        }
+      ],
+      "locked": 95,
+      "color_edges": 673,
+      "sharp_edges": 387
+    },
+    {
+      "id": 47,
+      "vertices": 295,
+      "faces": 569,
+      "skinned": true,
+      "bounds": [
+        [
+          -50,
+          50
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -21,
+          21
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          477,
+          24
+        ],
+        [
+          "cluster",
+          389,
+          0
+        ],
+        [
+          "cluster",
+          280,
+          0
+        ],
+        [
+          "plane",
+          480,
+          30
+        ],
+        [
+          "plane",
+          396,
+          0
+        ],
+        [
+          "plane",
+          282,
+          0
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "fallback": "no smaller passing candidate"
+        },
+        {
+          "tier": 2,
+          "method": "cluster",
+          "faces": 477,
+          "max_pixels": 24
+        }
+      ],
+      "locked": 109,
+      "color_edges": 643,
+      "sharp_edges": 323
+    },
+    {
+      "id": 48,
+      "vertices": 66,
+      "faces": 128,
+      "skinned": false,
+      "bounds": [
+        [
+          -7,
+          7
+        ],
+        [
+          7,
+          121
+        ],
+        [
+          -21,
+          18
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          108,
+          32
+        ],
+        [
+          "cluster",
+          88,
+          30
+        ],
+        [
+          "cluster",
+          64,
+          30
+        ],
+        [
+          "cluster",
+          44,
+          24
+        ],
+        [
+          "plane",
+          108,
+          96
+        ],
+        [
+          "plane",
+          88,
+          32
+        ],
+        [
+          "plane",
+          64,
+          32
+        ],
+        [
+          "plane",
+          44,
+          30
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "method": "plane",
+          "faces": 64,
+          "max_pixels": 32
+        },
+        {
+          "tier": 2,
+          "method": "cluster",
+          "faces": 44,
+          "max_pixels": 24
+        }
+      ],
+      "locked": 10,
+      "color_edges": 127,
+      "sharp_edges": 54
+    },
+    {
+      "id": 49,
+      "vertices": 66,
+      "faces": 128,
+      "skinned": false,
+      "bounds": [
+        [
+          -7,
+          7
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          -11,
+          14
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          108,
+          30
+        ],
+        [
+          "cluster",
+          88,
+          30
+        ],
+        [
+          "cluster",
+          60,
+          30
+        ],
+        [
+          "cluster",
+          42,
+          30
+        ],
+        [
+          "plane",
+          108,
+          80
+        ],
+        [
+          "plane",
+          88,
+          30
+        ],
+        [
+          "plane",
+          63,
+          32
+        ],
+        [
+          "plane",
+          42,
+          30
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "method": "plane",
+          "faces": 63,
+          "max_pixels": 32
+        },
+        {
+          "tier": 2,
+          "method": "cluster",
+          "faces": 42,
+          "max_pixels": 30
+        }
+      ],
+      "locked": 13,
+      "color_edges": 101,
+      "sharp_edges": 52
+    },
+    {
+      "id": 50,
+      "vertices": 74,
+      "faces": 144,
+      "skinned": false,
+      "bounds": [
+        [
+          -11,
+          11
+        ],
+        [
+          11,
+          117
+        ],
+        [
+          -21,
+          21
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          122,
+          64
+        ],
+        [
+          "cluster",
+          100,
+          32
+        ],
+        [
+          "cluster",
+          72,
+          30
+        ],
+        [
+          "cluster",
+          50,
+          30
+        ],
+        [
+          "cluster",
+          26,
+          16
+        ],
+        [
+          "plane",
+          122,
+          96
+        ],
+        [
+          "plane",
+          100,
+          64
+        ],
+        [
+          "plane",
+          72,
+          30
+        ],
+        [
+          "plane",
+          50,
+          30
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "method": "plane",
+          "faces": 100,
+          "max_pixels": 64
+        },
+        {
+          "tier": 2,
+          "method": "cluster",
+          "faces": 26,
+          "max_pixels": 16
+        }
+      ],
+      "locked": 8,
+      "color_edges": 127,
+      "sharp_edges": 78
+    },
+    {
+      "id": 51,
+      "vertices": 62,
+      "faces": 120,
+      "skinned": false,
+      "bounds": [
+        [
+          -7,
+          7
+        ],
+        [
+          -11,
+          139
+        ],
+        [
+          -21,
+          21
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          102,
+          40
+        ],
+        [
+          "cluster",
+          84,
+          30
+        ],
+        [
+          "cluster",
+          60,
+          30
+        ],
+        [
+          "cluster",
+          40,
+          24
+        ],
+        [
+          "cluster",
+          20,
+          0
+        ],
+        [
+          "plane",
+          102,
+          96
+        ],
+        [
+          "plane",
+          84,
+          40
+        ],
+        [
+          "plane",
+          60,
+          30
+        ],
+        [
+          "plane",
+          39,
+          0
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "method": "plane",
+          "faces": 84,
+          "max_pixels": 40
+        },
+        {
+          "tier": 2,
+          "method": "cluster",
+          "faces": 40,
+          "max_pixels": 24
+        }
+      ],
+      "locked": 14,
+      "color_edges": 100,
+      "sharp_edges": 44
+    },
+    {
+      "id": 52,
+      "vertices": 66,
+      "faces": 128,
+      "skinned": false,
+      "bounds": [
+        [
+          -7,
+          7
+        ],
+        [
+          4,
+          124
+        ],
+        [
+          -14,
+          14
+        ]
+      ],
+      "trials": [
+        [
+          "cluster",
+          108,
+          30
+        ],
+        [
+          "cluster",
+          88,
+          30
+        ],
+        [
+          "cluster",
+          64,
+          30
+        ],
+        [
+          "cluster",
+          43,
+          30
+        ],
+        [
+          "plane",
+          108,
+          40
+        ],
+        [
+          "plane",
+          88,
+          40
+        ],
+        [
+          "plane",
+          64,
+          40
+        ],
+        [
+          "plane",
+          44,
+          30
+        ]
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "method": "plane",
+          "faces": 64,
+          "max_pixels": 40
+        },
+        {
+          "tier": 2,
+          "method": "cluster",
+          "faces": 43,
+          "max_pixels": 30
+        }
+      ],
+      "locked": 13,
+      "color_edges": 121,
+      "sharp_edges": 52
+    }
+  ]
+}

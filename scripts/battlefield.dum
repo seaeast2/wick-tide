@@ -40,45 +40,59 @@ void enemies() {
 }
 void warnings() {
     for (int n=0; n<16; n++) {
-        if (timer[n]>0) {
-            ripple(mineX[n],mineZ[n],24,red);
-            ripple(mineX[n],mineZ[n],timer[n]*24/29,gold);
+        if (timer[n]>0 || (lastBlastMask&(1<<n))!=0) {
+            sigil(mineX[n],mineZ[n],timer[n],24);
         }
     }
     for (int j=0; j<8; j++) {
-        if (life[j]>0 && rush[j]>9) pathLine(mx[j],mz[j],mx[j]+axis(angle[j])*5,mz[j]+axis(angle[j]+4)*5,red);
+        if (life[j]>0 && rush[j]>9) dangerLane(mx[j],mz[j],mx[j]+axis(angle[j])*5,mz[j]+axis(angle[j]+4)*5,red);
     }
     if (wind==0 || life[0]<=0) return;
     int x=mx[0]; int z=mz[0];
     ripple(x,z,wind+14,gold);
-    if (pattern==0) pathLine(x,z,x+axis(aimDir)*5,z+axis(aimDir+4)*5,red);
-    if (pattern==2 || pattern==7) ripple(aimX,aimZ,24,red);
+    if (pattern==0) dangerLane(x,z,x+axis(aimDir)*5,z+axis(aimDir+4)*5,red);
+    if (pattern==2) {
+        sigil(aimX,aimZ,wind+29,24);
+        for (int m=0; m<4; m++) {
+            int dir=aimDir+m*4;
+            sigil(aimX+axis(dir)*3,aimZ+axis(dir+4)*3,wind+29,12);
+        }
+    }
     if (pattern==4 || pattern==5 || pattern==3 || pattern==1) {
         for (int i=0; i<16; i++) {
             if ((pattern==4 && i%4==0) || (pattern==5 && (phase!=0 || i%2==0)) || (pattern==3 && (i<=2+phase || i>=14-phase)) || (pattern==1 && i%8==0)) {
                 int d=aimDir+i;
-                pathLine(x+axis(d),z+axis(d+4),x+axis(d)*6,z+axis(d+4)*6,red);
+                dangerLane(x+axis(d),z+axis(d+4),x+axis(d)*6,z+axis(d+4)*6,red);
             }
         }
     }
     if (pattern==8) {
         for (int k=-3; k<=3; k++) {
             int a=aimDir+2*k;
-            ripple(aimX+axis(a)*5,aimZ+axis(a+4)*5,13,red);
+            sigil(aimX+axis(a)*5,aimZ+axis(a+4)*5,wind+29,13);
         }
-        if (phase>0) ripple(aimX,aimZ,18,red);
+        if (phase>0) sigil(aimX,aimZ,wind+29,18);
     }
     if (pattern==9) {
-        pathLine(aimX-81,aimZ-81,aimX+81,aimZ+81,red);
-        pathLine(aimX-81,aimZ+81,aimX+81,aimZ-81,red);
+        dangerLane(aimX-81,aimZ-81,aimX+81,aimZ+81,red);
+        dangerLane(aimX-81,aimZ+81,aimX+81,aimZ-81,red);
     }
     if (pattern==10) {
         for (int h=-1; h<=1; h++) {
             int q=aimDir+h*2;
-            pathLine(x,z,x+axis(q)*7,z+axis(q+4)*7,red);
+            dangerLane(x,z,x+axis(q)*7,z+axis(q+4)*7,red);
         }
     }
-    if (pattern==6 || pattern==7) pathLine(aimX-110,aimZ,aimX+110,aimZ,red);
+    if (pattern==6) {
+        for (int row=-2; row<=2; row++) {
+            int lane=aimZ+row*29;
+            dangerLane(aimX-110,lane,aimX-42,lane,red);
+            dangerLane(aimX+110,lane+14,aimX+42,lane+14,red);
+        }
+    }
+    if (pattern==7) {
+        for (int p=-3; p<=3; p++) sigil(aimX+p*32,aimZ,wind+29,12);
+    }
 }
 void showGoal() {
     if (completed<required) {
@@ -117,6 +131,54 @@ void marks() {
     }
 }
 // Rank changes light and trail density only. Use the recorded hit points.
+// Soft RGB565 sprites. Opacity falls with the remaining animation ticks.
+void aura(int x,int y,int w,int h,int tint,int alpha) {
+    if (x<-w || x>320+w || y<-h || y>240+h) return;
+    canvasOp(8,x-w,y-h,w*2,h*2,tint+alpha*65536);
+}
+void skillLight(int radius) {
+    int tint=gold;
+    if (role==1) tint=1791;
+    if (role==2) tint=teal;
+    int light=ring*12;
+    if (boost>0) light=light+ring*6;
+    int cx=projectX(skillX,1,skillZ); int cy=projectY(skillX,1,skillZ);
+    int size=18+radius/3;
+    if (cx>-128 && cx<448 && cy>-128 && cy<368) {
+        canvasOp(9,cx-size,cy-size/2,size*2,size,tint+ring*6*65536);
+        aura(cx,cy,24,12,tint,light);
+        if (role==1) {
+            aura(cx,cy-24,16,50,teal,light);
+            aura(cx,cy-29,4,54,white,light);
+        }
+    }
+    if (radius<5) return;
+    for (int i=0; i<8; i++) {
+        int dir=i*2;
+        if (role==1) dir=dir+11-ring;
+        int x=skillX+axis(dir)*radius/13; int z=skillZ+axis(dir+4)*radius/13;
+        int u=projectX(x,0,z); int v=projectY(x,0,z);
+        if (u>0 && u<320 && v>0 && v<240) {
+            aura(u,v,13,6,tint,light);
+            if (role==0) {
+                int rise=(11-ring)*(2+i%3);
+                aura(u,v-rise/2,5,4+rise/2,62080,light);
+                aura(u,v-rise,3,3,gold,light);
+            } else if (role==1) {
+                int height=6+(i%3)*4+ring;
+                aura(u,v-height,6,height,1791,light);
+                aura(u,v-height,2,height,white,light);
+            } else {
+                int ax=projectX(x,ring*4,z); int ay=projectY(x,ring*4,z);
+                if (ax>0 && ax<320 && ay>0 && ay<240) {
+                    aura(ax-3,ay-12,5,16,teal,light);
+                    aura(ax,ay,6,6,gold,200);
+                    line(ax-6,ay-24,ax,ay,gold);
+                }
+            }
+        }
+    }
+}
 void hitStar(int x,int y,int tint) {
     int r=swingRank+beam-3;
     if (r<2) return;
@@ -136,6 +198,16 @@ void litTrail(int a,int b,int c,int d,int reduced) {
         if (swingRank>=3) halo=teal;
     }
     if (reduced!=0) { line(a,b,c,d,tint); return; }
+    if (swingWeapon==3) halo=62080;
+    if (swingWeapon==2) { lightning(a,b,c,d); return; }
+    int strength=beam*(9+swingRank*2);
+    int count=4+swingRank;
+    for (int i=1; i<=count; i++) {
+        int x=a+(c-a)*i/count; int y=b+(d-b)*i/count;
+        aura(x,y,5+swingRank,5+swingRank,halo,strength*i/count);
+    }
+    aura(c,d,9+swingRank*2,9+swingRank*2,halo,strength);
+    aura(c,d,5,5,tint,beam*30);
     int nx=0; int ny=1;
     if (magnitude(c-a)<magnitude(d-b)) { nx=1; ny=0; }
     if (swingRank>=4 && beam>=3) {
@@ -154,14 +226,8 @@ void sparks() {
     int reduced=configuration(1,0,0);
     if (ring>0 && reduced==0) {
         int r=(11-ring)*skillRadius/10;
+        skillLight(r);
         ripple(skillX,skillZ,r,shade(boost>0)); ripple(skillX,skillZ,r*4/5,teal);
-        if (role==2) {
-            for (int i=0; i<8; i++) {
-                int x=skillX+axis(i*2)*r/13; int z=skillZ+axis(i*2+4)*r/13;
-                int u=projectX(x,ring*4,z); int v=projectY(x,ring*4,z);
-                if (u>0 && u<320 && v>0 && v<240) line(u-6,v-24,u,v,gold);
-            }
-        }
     }
     if (beam>0) {
         // Use the same fixed world-space origin and impact as the damage test.
@@ -169,7 +235,7 @@ void sparks() {
         int c=projectX(tx,14,tz); int d=projectY(tx,14,tz);
         litTrail(a,b,c,d,reduced);
         if (role==0) {
-            if (reduced==0 && swingWeapon!=4) {
+            if (reduced==0 && swingWeapon!=4 && swingWeapon!=2) {
                 int width=1;
                 if (swingWeapon==1) width=2;
                 int u=c; int v=d;
@@ -177,6 +243,7 @@ void sparks() {
                     int x=swingX+axis(heading+j)*swingReach/13;
                     int z=swingZ+axis(heading+j+4)*swingReach/13;
                     int px=projectX(x,14,z); int py=projectY(x,14,z);
+                    aura(px,py,6+swingRank,6+swingRank,gold,beam*15);
                     if (j>-width) line(u,v,px,py,shade(j*2<6-beam));
                     if (j>-width && swingRank>=3) {
                         line((u*4+a)/5,(v*4+b)/5,(px*4+a)/5,(py*4+b)/5,gold);
@@ -192,7 +259,8 @@ void sparks() {
         }
         for (int k=0; k<arcs; k++) {
             int ex=projectX(arcX[k],14,arcZ[k]); int ey=projectY(arcX[k],14,arcZ[k]);
-            if (role==2) litTrail(a,b,ex,ey,reduced);
+            if (swingWeapon==2 && reduced==0) lightning(c,d,ex,ey);
+            else if (role==2) litTrail(a,b,ex,ey,reduced);
             else if (swingWeapon==1 || swingWeapon==4) line(a,b,ex,ey,gold);
             else line(c,d,ex,ey,teal);
         }
@@ -285,7 +353,7 @@ void headsUp() {
 void battle() {
     if (role==1 && ring>0) worldOp(6,skillX,skillZ,76,14,4377855);
     else if (role==1 && beam>0) worldOp(6,tx,tz,76,14,4377855);
-    beginView(camX,camZ,tick,chapter(),floorColor[chapter()],1);
+    beginBattleView();
     if (projectSetting(7)!=0) { models(); worldOp(3,0,0,0,0,0); endView(); return; }
     floorInlay(); drawWards(); ripple(heroX,heroZ,14,shade(guard==0));
     if (blocking!=0) {
@@ -314,6 +382,7 @@ void battle() {
     worldOp(7,0,0,0,0,0);
     weather();
     sparks();
+    if (configuration(1,0,0)==0) { bossLight(); missileLight(); }
     worldOp(8,red,gold,10,0,0);
     for (int n=0; n<32; n++) {
         if (ttl[n]>0) oval(projectX(gemX[n],4,gemZ[n]),projectY(gemX[n],4,gemZ[n]),2,2,teal);

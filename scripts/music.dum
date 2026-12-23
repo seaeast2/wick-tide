@@ -1,0 +1,28 @@
+// Four travelling themes and a shared boss cue. Keep the playhead on overlays.
+int lastMusic=-1;
+int lastGain=-1;
+
+void updateMusic() {
+    int track=room%4;
+    int gain=84;
+    if (screen==0 || screen==11 || screen==12 || screen==6 || screen==7 || screen==8) {
+        track=0;
+        gain=68;
+    } else if (screen==2) {
+        if (kind[0]>=4 && life[0]>0 && boss()) {
+            track=4;
+            gain=90;
+        }
+    } else if (screen==4 || screen==5 || screen==9 || screen==10 || screen==13) {
+        if (lastMusic>=0) track=lastMusic;
+        gain=48;
+        if (screen==4) gain=0;
+    } else {
+        gain=62;
+    }
+    if (track!=lastMusic || gain!=lastGain) {
+        playMusic(track,gain);
+        lastMusic=track;
+        lastGain=gain;
+    }
+}

@@ -23,7 +23,7 @@ for i in ([args.profile] if args.profile else [1,2,3]):
         if args.arm:
             with ZipFile('dist/wick-tide.zip') as z:
                 z.extractall(root)
-            d=root/'game/wick'
+            d=root/'GAME/wick'
             (d/'wick.gpe').chmod(0o755)
             cmd=[qemu,'-cpu','arm926','-L',sysroot,d/'wick.gpe']
         else:

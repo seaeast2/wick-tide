@@ -47,7 +47,6 @@ void horizon(bool dawn) {
         box(x,136+k*47%97,3+k%11,1,color);
     }
     for (int m=0; m<17; m++) oval(m*12,161+magnitude(m-6)*2,20,11+m%6,ink);
-    if (screen==3) return;
     models();
     modelOp(10,46,0,244,106,2); modelOp(12,46,102,244,34,2);
     oval(46,49,4,7,gold); oval(46,49,2,4,white);
@@ -240,20 +239,29 @@ void menu() {
     else if (screen==10) chart();
     else {
         if (screen==0) title();
-        else horizon(screen==7 || screen==8);
+        else if (screen==7) storyPlate(5+cursor);
+        else if (screen==3) storyPlate(7);
+        else if (screen==1 || screen==14) storyPlate(chapter());
+        else horizon(screen==8);
         if (screen==1) {
-            panel(17,26,286,186);
-            center(34,1,teal,"CHAPTER  "+(chapter()+1)+" / 5"); center(50,2,gold,place[chapter()]);
-            for (int i=0; i<6; i++) center(83+i*14,1,white,story[chapter()*6+i]);
-            if (chapter()==0) center(174,1,teal,"HOLD A TO ATTACK / FOLLOW GOLD");
-            else center(174,1,elementColor[chapter()],ds_host(elementName[chapter()])+"  "+ds_host("L KIT > X WARD OR DIE"));
-            center(193,1,gold,"[ A ]   ENTER");
+            text(10,112,1,teal,"CHAPTER  "+(chapter()+1)+" / 5");
+            uiString(place[chapter()],310,112,1,gold,2);
+            for (int i=0; i<6; i++) center(130+i*13,1,white,story[chapter()*6+i]);
+            if (chapter()==0) center(207,1,teal,"HOLD A TO ATTACK / FOLLOW GOLD");
+            else center(207,1,elementColor[chapter()],ds_host(elementName[chapter()])+"  "+ds_host("L KIT > X WARD OR DIE"));
+            center(224,1,gold,"[ A ]   ENTER");
+        }
+        if (screen==14) {
+            center(139,1,gold,place[chapter()]);
+            center(165,1,white,crossings[room/3*2+room%3]);
+            center(191,1,teal,""+(room+1)+"  >  "+(room+2));
+            center(215,1,gold,"[ A ]   ENTER");
         }
         if (screen==3) {
-            panel(12,25,296,190); center(31,1,gold,"CAPTAIN'S LOG"); center(49,1,white,logbook[room/3]);
-            center(116,1,teal,"CHOOSE ONE RELIC");
-            for (int j=0; j<3; j++) option(134+j*15,j,gifts[j]);
-            center(190,1,gold,giftHint[cursor]); models(); modelOp(11,160,0,165,38,2);
+            center(130,1,gold,"CAPTAIN'S LOG"); center(145,1,white,logbook[room/3]);
+            center(162,1,teal,"CHOOSE ONE RELIC");
+            for (int j=0; j<3; j++) option(177+j*14,j,gifts[j]);
+            center(223,1,gold,giftHint[cursor]);
         }
         if (screen==11) {
             panel(32,62,256,119); center(73,1,gold,"START A NEW VOYAGE?");
@@ -265,9 +273,10 @@ void menu() {
             option(135,0,"CALL MOTHER"); option(157,1,"FREE THE SHADOWS");
         }
         if (screen==7) {
-            panel(10,130,300,101);
-            for (int k=0; k<5; k++) center(138+k*13,1,white,finalLines[cursor*5+k]);
-            center(210,1,gold,"THE END   /   A");
+            if (cursor==0) center(130,1,teal,"CALL MOTHER");
+            else center(130,1,teal,"FREE THE SHADOWS");
+            for (int k=0; k<5; k++) center(147+k*14,1,white,finalLines[cursor*5+k]);
+            center(222,1,gold,"THE END   /   A");
         }
         if (screen==8) {
             panel(36,56,248,127); center(67,2,gold,"WICK TIDE");
