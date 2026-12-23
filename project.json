@@ -1,6 +1,7 @@
 {
   "version": 1,
   "id": "wick",
+  "caanoo_gles": true,
   "title": "Wick Tide",
   "backdrop": "assets/title.png",
   "archive": "wick-tide",

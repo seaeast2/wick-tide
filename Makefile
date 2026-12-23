@@ -1,5 +1,6 @@
 STUDIO ?= $(HOME)/works/caanoo
 GAME := wick
+run level-run: export STUDIO_ES=1
 include $(STUDIO)/runtime/iso/content.mk
 include $(STUDIO)/runtime/link/game.mk
 
