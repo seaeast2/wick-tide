@@ -1,0 +1,14 @@
+/build/
+/dist/
+/.godot/
+*.sav
+*.sav.tmp
+/core*
+*.sav.bak
+wick.cfg
+wick.cfg.tmp
+benchmark.txt
+
+__pycache__/
+*.pyc
+benchmark.flag
